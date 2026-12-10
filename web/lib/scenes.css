@@ -1,0 +1,71 @@
+/* Each app's look (lib/scenes.js): its banner along the top, and its backdrop (behind it, faint enough to read over).
+   --scene-bg: the backdrop's layers; --scene-tint: the banner's colour; --veil: how much of the page shows through. */
+.scene-banner { position: relative; display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 10px 16px 10px 10px; border-radius: 18px; overflow: hidden; color: #fff;
+  background: linear-gradient(120deg, var(--scene-tint, #4361ee), color-mix(in srgb, var(--scene-tint, #4361ee) 55%, #000)); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--scene-tint, #4361ee) 80%, transparent); }
+.scene-banner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 140% at 100% 0, rgb(255 255 255 / .22), transparent 55%); pointer-events: none; }
+.scene-art { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), 0 4px 10px -4px rgb(0 0 0 / .35); }
+.scene-art svg { display: block; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .2)); }
+.scene-text { display: grid; gap: 2px; min-width: 0; } .scene-text strong { font-size: 1.25rem; letter-spacing: .01em; text-shadow: 0 1px 2px rgb(0 0 0 / .25); }
+.scene-text span { font-size: .84rem; opacity: .92; }
+body.desk-on .scene-banner { display: none; }
+
+/* The backdrops: on the page (a phone) and inside a desk monitor. */
+body[data-scene] { background: linear-gradient(var(--veil-c), var(--veil-c)), var(--scene-bg); background-color: var(--bg); background-attachment: fixed; }
+.dscreen[data-scene] .dscreen-host { background: linear-gradient(var(--veil-c), var(--veil-c)), var(--scene-bg); background-color: var(--bg); }
+[data-scene] { --veil: 70%; --veil-c: color-mix(in srgb, var(--bg) var(--veil), transparent); }
+
+[data-scene="notes"] { --scene-tint: #d4a017; --veil: 35%; --scene-bg: repeating-linear-gradient(180deg, transparent 0 31px, rgb(80 140 210 / .35) 31px 32px), linear-gradient(90deg, transparent 54px, rgb(230 80 80 / .55) 54px 56px, transparent 56px), linear-gradient(#fff6b0, #ffe98a); }
+[data-scene="files"] { --scene-tint: #343a40; --scene-bg: radial-gradient(circle, rgb(0 0 0 / .18) 1px, transparent 1.5px) 0 0 / 16px 16px, linear-gradient(135deg, #e9ecef, #ced4da); }
+[data-scene="draw"] { --scene-tint: #c1121f; --veil: 45%; --scene-bg: repeating-linear-gradient(45deg, rgb(120 90 60 / .08) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgb(120 90 60 / .08) 0 2px, transparent 2px 6px), linear-gradient(#f8f1e5, #efe3cf); }
+[data-scene="units"] { --scene-tint: #1d4e89; --veil: 40%; --scene-bg: linear-gradient(rgb(255 255 255 / .28) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(90deg, rgb(255 255 255 / .28) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(rgb(255 255 255 / .12) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgb(255 255 255 / .12) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(#1f5fa8, #174a85); }
+[data-scene="clock"] { --scene-tint: #2b2d42; --veil: 40%; --scene-bg: radial-gradient(circle at 20% 15%, #fff 1px, transparent 1.5px) 0 0 / 120px 90px, radial-gradient(circle at 70% 60%, #fff 1px, transparent 1.5px) 0 0 / 160px 130px, linear-gradient(180deg, #14213d, #3d5a80 70%, #98c1d9); }
+[data-scene="calculator"] { --scene-tint: #495057; --veil: 45%; --scene-bg: repeating-linear-gradient(90deg, rgb(255 255 255 / .12) 0 1px, rgb(0 0 0 / .05) 1px 3px, transparent 3px 5px), linear-gradient(180deg, #ced4da, #adb5bd 50%, #ced4da); }
+[data-scene="garage"] { --scene-tint: #8d5524; --veil: 40%; --scene-bg: radial-gradient(circle, rgb(60 40 20 / .55) 2px, transparent 2.5px) 0 0 / 22px 22px, linear-gradient(#c8a27a, #b08660); }
+[data-scene="lawschool"] { --scene-tint: #6b4423; --veil: 45%; --scene-bg: repeating-linear-gradient(90deg, rgb(0 0 0 / .14) 0 2px, transparent 2px 120px), repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 30px, rgb(0 0 0 / .05) 30px 60px), linear-gradient(#8b5e34, #6b4423); }
+[data-scene="world"] { --scene-tint: #bc6c25; --veil: 35%; --scene-bg: linear-gradient(rgb(120 80 30 / .16) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(90deg, rgb(120 80 30 / .16) 1px, transparent 1px) 0 0 / 60px 60px, radial-gradient(ellipse at center, #fefae0, #e9d8a6); }
+[data-scene="storage"] { --scene-tint: #212529; --veil: 55%; --scene-bg: radial-gradient(circle, #52b788 1.5px, transparent 2px) 12px 10px / 100% 28px, repeating-linear-gradient(180deg, #2b2d42 0 24px, #1b1d2a 24px 28px); }
+[data-scene="settings"] { --scene-tint: #5c677d; --veil: 55%; --scene-bg: radial-gradient(circle, rgb(92 103 125 / .45) 2px, transparent 2.5px) 0 0 / 28px 28px, linear-gradient(90deg, rgb(92 103 125 / .18) 1px, transparent 1px) 14px 0 / 28px 28px, linear-gradient(#dfe3ea, #cfd5df); }
+[data-scene="rap"] { --scene-tint: #7b2cbf; --veil: 62%; --scene-bg: conic-gradient(from 45deg, #2b2d42 0 25%, #3c3f58 0 50%, #2b2d42 0 75%, #3c3f58 0) 0 0 / 36px 36px; }
+[data-scene="worldtrivia"] { --scene-tint: #e09f3e; --veil: 40%; --scene-bg: radial-gradient(circle at 20% 30%, rgb(255 209 102 / .35) 0 6px, transparent 7px) 0 0 / 70px 70px, radial-gradient(circle at 70% 70%, rgb(78 168 222 / .3) 0 5px, transparent 6px) 0 0 / 90px 90px, linear-gradient(160deg, #fff4d6, #e6f2fb); }
+[data-scene="gta"] { --scene-tint: #d6336c; --veil: 45%; --scene-bg: linear-gradient(180deg, #ff9e7a 0, #ff7eb6 45%, #8e7dff 75%, #3a2f7a 100%); }
+[data-scene="recipes"] { --scene-tint: #e8590c; --veil: 55%; --scene-bg: radial-gradient(circle at 20% 20%, rgb(232 89 12 / .10) 0 18px, transparent 19px) 0 0 / 70px 70px, linear-gradient(180deg, #fff4e6, #ffe8cc); }
+[data-scene="budget"] { --scene-tint: #2b8a3e; --veil: 55%; --scene-bg: linear-gradient(rgb(43 138 62 / .08) 1px, transparent 1px) 0 0 / 100% 28px, linear-gradient(180deg, #ebfbee, #d3f9d8); }
+[data-scene="workouts"] { --scene-tint: #c92a2a; --veil: 55%; --scene-bg: repeating-linear-gradient(135deg, rgb(201 42 42 / .07) 0 12px, transparent 12px 24px), linear-gradient(180deg, #fff5f5, #ffe3e3); }
+[data-scene="bills"] { --scene-tint: #e8590c; --veil: 55%; --scene-bg: repeating-linear-gradient(180deg, transparent 0 27px, rgb(232 89 12 / .07) 27px 28px), linear-gradient(180deg, #fff9f0, #fff0e0); }
+[data-scene="inventory"] { --scene-tint: #8d6e63; --veil: 55%; --scene-bg: linear-gradient(90deg, rgb(141 110 99 / .07) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(180deg, #faf5ef, #efe4d6); }
+[data-scene="focus"] { --scene-tint: #4f46e5; --veil: 60%; --scene-bg: radial-gradient(circle at 50% 18%, rgb(79 70 229 / .12), transparent 55%), linear-gradient(180deg, #f5f3ff, #ede9fe); }
+[data-scene="meals"] { --scene-tint: #15803d; --veil: 56%; --scene-bg: linear-gradient(90deg, rgb(21 128 61 / .06) 50%, transparent 50%) 0 0 / 36px 36px, linear-gradient(0deg, rgb(21 128 61 / .06) 50%, transparent 50%) 0 0 / 36px 36px, linear-gradient(180deg, #f3faf4, #e6f4ea); }
+[data-scene="playlist"] { --scene-tint: #9333ea; --veil: 58%; --scene-bg: repeating-linear-gradient(90deg, rgb(147 51 234 / .06) 0 3px, transparent 3px 14px), radial-gradient(circle at 80% 0%, rgb(147 51 234 / .14), transparent 50%), linear-gradient(180deg, #faf5ff, #f3e8ff); }
+[data-scene="funfacts"] { --scene-tint: #d97706; --veil: 58%; --scene-bg: radial-gradient(circle at 20% 10%, rgb(245 158 11 / .16), transparent 45%), radial-gradient(circle at 85% 80%, rgb(245 158 11 / .1), transparent 40%), linear-gradient(180deg, #fffbeb, #fef3c7); }
+[data-scene="shorts"] { --scene-tint: #be185d; --veil: 58%; --scene-bg: repeating-linear-gradient(90deg, rgb(190 24 93 / .07) 0 18px, transparent 18px 36px) 0 0 / 100% 14px no-repeat, radial-gradient(circle at 80% 10%, rgb(190 24 93 / .14), transparent 50%), linear-gradient(180deg, #fdf2f8, #fce7f3); }
+[data-scene="flashcards"] { --scene-tint: #0369a1; --veil: 56%; --scene-bg: repeating-linear-gradient(180deg, transparent 0 31px, rgb(3 105 161 / .08) 31px 32px), linear-gradient(90deg, transparent 46px, rgb(225 29 72 / .14) 46px 48px, transparent 48px), linear-gradient(180deg, #f0f9ff, #e0f2fe); }
+[data-scene="events"] { --veil: 58%; --scene-bg: radial-gradient(circle at 15% 10%, rgb(190 24 93 / .12), transparent 45%), linear-gradient(180deg, #fdf2f8, #fce7f3); }
+[data-scene="language"] { --scene-tint: #3b5bdb; --veil: 55%; --scene-bg: radial-gradient(circle at 80% 10%, rgb(250 176 5 / .14), transparent 45%), linear-gradient(180deg, #edf2ff, #dbe4ff); }
+[data-scene="plants"] { --scene-tint: #2f9e44; --veil: 55%; --scene-bg: radial-gradient(ellipse at 10% 100%, rgb(47 158 68 / .16), transparent 60%), linear-gradient(180deg, #f4fce3, #e9fac8); }
+[data-scene="checklists"] { --scene-tint: #0c8599; --veil: 55%; --scene-bg: repeating-linear-gradient(180deg, transparent 0 31px, rgb(12 133 153 / .12) 31px 32px), linear-gradient(180deg, #e3fafc, #c5f6fa); }
+[data-scene="dailygrid"] { --scene-tint: #343a40; --veil: 55%; --scene-bg: linear-gradient(rgb(0 0 0 / .06) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgb(0 0 0 / .06) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(180deg, #f8f9fa, #e9ecef); }
+[data-scene="wordladder"] { --scene-tint: #6741d9; --veil: 55%; --scene-bg: linear-gradient(180deg, #f3f0ff, #e5dbff); }
+[data-scene="quicktap"] { --scene-tint: #1971c2; --veil: 55%; --scene-bg: radial-gradient(circle at 50% 40%, rgb(25 113 194 / .12), transparent 60%), linear-gradient(180deg, #e7f5ff, #d0ebff); }
+[data-scene="fortnite"] { --scene-tint: #4c2bd9; --veil: 30%; --scene-bg: radial-gradient(120% 70% at 50% 0, #1a2a5e, #0b1020 70%); }
+[data-scene="parking"] { --scene-tint: #1d4ed8; --veil: 55%; --scene-bg: repeating-linear-gradient(90deg, rgb(29 78 216 / .08) 0 6px, transparent 6px 90px), linear-gradient(180deg, #eef2fb, #dde4f3); }
+[data-scene="shopping"] { --scene-tint: #2a9d8f; --veil: 55%; --scene-bg: repeating-linear-gradient(90deg, rgb(42 157 143 / .10) 0 40px, transparent 40px 80px), linear-gradient(180deg, #e9f5f2, #d8ece6); }
+[data-scene="minecraft"] { --scene-tint: #4f772d; --veil: 58%; --scene-bg: linear-gradient(#5d9c3c 0 70px, transparent 70px), conic-gradient(#8b5a2b 0 25%, #7a4e25 0 50%, #8b5a2b 0 75%, #95633a 0) 0 0 / 28px 28px; }
+[data-scene="mcbehavior"] { --scene-tint: #9a3412; --veil: 60%; --scene-bg: linear-gradient(#a16207 0 70px, transparent 70px), repeating-linear-gradient(#e7d8b4 0 26px, #d8c59a 26px 28px); }
+[data-scene="mcpacks"] { --scene-tint: #4f772d; --veil: 58%; --scene-bg: linear-gradient(#5d9c3c 0 70px, transparent 70px), conic-gradient(#8b5a2b 0 25%, #7a4e25 0 50%, #8b5a2b 0 75%, #95633a 0) 0 0 / 28px 28px; }
+[data-scene="calendar"] { --scene-tint: #c1121f; --veil: 45%; --scene-bg: linear-gradient(90deg, rgb(193 18 31 / .25) 1px, transparent 1px) 0 0 / calc(100% / 7) 100%, repeating-linear-gradient(180deg, transparent 0 39px, rgb(0 0 0 / .08) 39px 40px), linear-gradient(#fffdf8, #f6f1e7); }
+[data-scene="weather"] { --scene-tint: #0077b6; --veil: 40%; --scene-bg: radial-gradient(ellipse 160px 50px at 20% 18%, rgb(255 255 255 / .85), transparent 70%), radial-gradient(ellipse 220px 60px at 75% 32%, rgb(255 255 255 / .75), transparent 70%), linear-gradient(180deg, #48cae4, #90e0ef 60%, #caf0f8); }
+/* Sports: one field, three games: a gridiron, a hardwood court and an ice rink side by side. */
+[data-scene="sports"] { --scene-tint: #2d6a4f; --veil: 58%;
+  --scene-bg:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 2px, transparent 2px 48px) 0 0 / 33.4% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .03) 0 24px, rgb(0 0 0 / .05) 24px 48px) 0 0 / 33.4% 100% no-repeat,
+    radial-gradient(circle at center, transparent 58px, rgb(255 255 255 / .8) 58px 61px, transparent 61px) 50% 50% / 33.3% 100% no-repeat,
+    linear-gradient(90deg, transparent calc(50% - 1.5px), rgb(255 255 255 / .8) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) 50% 0 / 33.3% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .07) 0 1px, transparent 1px 22px) 50% 0 / 33.3% 100% no-repeat,
+    radial-gradient(circle at center, transparent 50px, rgb(230 57 70 / .75) 50px 53px, transparent 53px) 100% 50% / 33.3% 100% no-repeat,
+    linear-gradient(90deg, transparent 18%, rgb(69 123 157 / .7) 18% calc(18% + 5px), transparent 0, transparent 50%, rgb(230 57 70 / .8) 50% calc(50% + 6px), transparent 0, transparent 82%, rgb(69 123 157 / .7) 82% calc(82% + 5px), transparent 0) 100% 0 / 33.3% 100% no-repeat,
+    linear-gradient(90deg, #2d6a4f 0 33.4%, #c98a4b 33.4% 66.7%, #e9f5fb 66.7%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-scene] { --veil: 78%; } }
+:root[data-theme="dark"] [data-scene] { --veil: 78%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-scene="sports"] { --veil: 62%; } :root:not([data-theme="light"]) :root[data-theme="dark"] [data-scene="sports"] { --veil: 62%; } :root[data-theme="dark"] 
+body

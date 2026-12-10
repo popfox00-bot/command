@@ -1,0 +1,15 @@
+/* calculator: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.calc-screen { padding: 12px 6px 4px; text-align: right; display: grid; gap: 4px; }
+.calc-expr { color: var(--muted); font-size: 1.05rem; min-height: 1.4em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.calc-row { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.calc-main { font-size: 4rem; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; flex: 1; }
+.calc-main.calc-long { font-size: 2.8rem; }
+.calc-main.calc-longer { font-size: 2rem; }
+.calc-back { background: none; border: 0; color: var(--muted); font-size: 1.4rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+.calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.calc-key { aspect-ratio: 1; border-radius: 999px; border: 0; font-size: 1.8rem; cursor: pointer; background: color-mix(in srgb, var(--text) 14%, var(--bg)); color: var(--text); font-variant-numeric: tabular-nums; }
+.calc-key:active { filter: brightness(1.3); }
+.calc-fn { background: color-mix(in srgb, var(--text) 32%, var(--bg)); }
+.calc-op { background: #f59e0b; color: #fff; font-size: 2rem; }
+.calc-op.on { background: #fff; color: #f59e0b; }
+.calc-zero { grid-column: span 2; aspect-ratio: auto; text-align: left; padding-left: 30px; }

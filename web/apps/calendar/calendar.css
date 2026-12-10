@@ -1,0 +1,8 @@
+/* calendar: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.cal-notes { white-space: pre-wrap; }
+.calapp { max-width: 720px; margin: 0 auto; padding: 0 16px; display: grid; gap: 10px; }
+.calapp-h { margin: 0; font-size: 1.1rem; }
+.cal-form { display: grid; gap: 10px; }
+.cal-form textarea { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; padding: 8px 12px; }
+.cal-times { margin: 0; }
+.cal-times .field { flex: 1; }

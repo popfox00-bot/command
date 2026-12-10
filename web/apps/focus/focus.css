@@ -1,0 +1,25 @@
+/* Focus (apps/focus/focus.js). */
+.fc { display: grid; gap: 12px; }
+.fc-timer { display: grid; justify-items: center; gap: 10px; text-align: center; --fc: #4f46e5; }
+.fc-timer.fc-short, .fc-timer.fc-long { --fc: #0d9488; }
+.fc-phase { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fc); }
+.fc-dots { display: inline-flex; gap: 4px; } .fc-dots span { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--fc) 22%, transparent); } .fc-dots span.on { background: var(--fc); }
+.fc-dial { position: relative; width: min(220px, 62vw); aspect-ratio: 1; }
+.fc-ring { width: 100%; height: 100%; display: block; }
+.fc-ring-bg { fill: none; stroke: color-mix(in srgb, var(--fc) 14%, transparent); stroke-width: 10; }
+.fc-ring-fg { fill: none; stroke: var(--fc); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .9s linear; }
+.fc-dial-in { position: absolute; inset: 0; display: grid; place-content: center; gap: 2px; }
+.fc-time { font-size: clamp(2.2rem, 11vw, 3rem); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.fc-task { width: 100%; max-width: 360px; text-align: left; }
+.fc-btns { justify-content: center; }
+.fc-msg { margin: 0; color: #2f9e44; font-weight: 600; }
+.fc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fc-tile { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: color-mix(in srgb, #4f46e5 7%, var(--surface)); text-align: center; }
+.fc-tile strong { font-size: 1.1rem; }
+.fc-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 110px; margin-top: 12px; align-items: end; }
+.fc-bar { display: grid; grid-template-rows: 1fr auto; height: 100%; justify-items: center; gap: 4px; }
+.fc-bar-fill { align-self: end; width: 70%; min-height: 2px; border-radius: 6px 6px 2px 2px; background: #4f46e5; }
+.fc-bytask, .fc-tasklist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.fc-bytask li, .fc-tasklist li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+.fc-addtask { margin-top: 8px; } .fc-addtask input { flex: 1 1 180px; min-width: 0; }
+.fc-setgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }

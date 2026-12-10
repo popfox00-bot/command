@@ -1,0 +1,14 @@
+/* draw: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.dr-new { display: grid; gap: 8px; }
+.dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.dr-card { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; }
+.dr-thumb { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--idle-bg); border-radius: 8px; }
+.dr-card-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-top { gap: 8px; }
+.dr-name { flex: 1; min-width: 0; font-weight: 600; border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; background: transparent; color: var(--text); }
+.dr-name:focus { border-color: var(--border); background: var(--surface); }
+.dr-canvas { display: block; touch-action: none; }
+.dr-colors { flex-wrap: nowrap; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.dr-colors > * { flex: none; }
+.dr-options { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.dr-actions { gap: 8px; }

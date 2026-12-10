@@ -1,0 +1,5 @@
+/* files: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.studio-sub { margin: -2px 0 10px; }
+.studio-hub[hidden] { display: none; }
+.studio-recent:not(:empty) { margin: 0 0 12px; }
+.studio-top { display: flex; justify-content: flex-end; margin: -4px 0 4px; }

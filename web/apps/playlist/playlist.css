@@ -1,0 +1,17 @@
+/* Playlist (apps/playlist/playlist.js). */
+.pl { display: grid; gap: 12px; }
+.pl-input { width: 100%; box-sizing: border-box; font: inherit; }
+.pl-add .row { margin-top: 8px; }
+.pl-busy { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #9333ea 10%, var(--surface)); font-weight: 600; }
+.pl-msg { margin: 0; }
+.pl-list, .pl-ordered, .pl-foundlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+.pl-song { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+.pl-n { flex: none; width: 1.8em; height: 1.8em; display: grid; place-items: center; border-radius: 50%; background: #9333ea; color: #fff; font-weight: 700; font-size: .85rem; }
+.pl-text { display: grid; gap: 1px; flex: 1; min-width: 0; } .pl-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-sum { color: #7e22ce; }
+.pl-why { display: flex; gap: 8px; align-items: flex-start; padding: 4px 4px 4px 6px; color: var(--muted); }
+.pl-arrow { flex: none; width: 1.8em; text-align: center; color: #9333ea; font-weight: 700; }
+.pl-foundlist li { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; align-items: center; padding: 4px 0; }
+.pl-foundlist input[type="text"] { min-width: 0; }
+.pl-settings .row { align-items: flex-start; gap: 6px; } .pl-settings .row input[type="password"], .pl-settings .row input[type="text"] { flex: 1; min-width: 0; }
+.pl-all summary { cursor: pointer; margin-top: 6px; color: var(--muted); }

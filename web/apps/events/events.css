@@ -1,0 +1,38 @@
+/* Events (apps/events/events.js). */
+.ev { display: grid; gap: 12px; }
+.ev-search { display: grid; gap: 8px; }
+.ev-searchrow { position: relative; } .ev-searchic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.ev-q { width: 100%; padding-left: 38px; } .ev-city { width: 100%; }
+.ev-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.ev-cat { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.ev-cat.on { background: #be185d; border-color: #be185d; color: #fff; }
+.ev-go, .ev-event .btn { display: inline-flex; align-items: center; gap: 4px; justify-content: center; }
+.ev-keys { display: grid; gap: 8px; } .ev-keys h3, .ev-keys p { margin: 0; }
+.ev-keyline { margin: 0 4px; }
+.ev-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.ev-list li + li { border-top: 1px solid var(--border); }
+.ev-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 2px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ev-pic { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: color-mix(in srgb, #be185d 12%, var(--surface)); }
+.ev-nopic { display: grid; place-items: center; color: #be185d; }
+.ev-text { display: grid; gap: 1px; min-width: 0; } .ev-text strong { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ev-offers { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+.ev-chip { font-size: .72rem; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.ev-chip.best { background: color-mix(in srgb, #2f9e44 18%, var(--surface)); color: #2b8a3e; font-weight: 700; }
+.ev-price { display: grid; justify-items: end; text-align: right; } .ev-price strong { font-size: 1.1rem; } .ev-price small { font-size: .7rem; }
+.ev-saved { color: #d97706; }
+.ev-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.ev-site { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; }
+.ev-teams { display: grid; margin: 0; padding: 0; list-style: none; } .ev-teams li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); } .ev-teams li > span { display: grid; min-width: 0; }
+.ev-teams .btn { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.ev-event { display: grid; gap: 8px; } .ev-event h2 { margin: 0; } .ev-event > p { margin: 0; } .ev-event h3 { margin: 8px 0 0; }
+.ev-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.ev-onsale { color: #be185d; font-weight: 700; }
+.ev-best { display: grid; gap: 2px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, #2f9e44 12%, var(--surface)); border: 1px solid color-mix(in srgb, #2f9e44 35%, var(--border)); } .ev-best strong { font-size: 1.1rem; color: #2b8a3e; }
+.ev-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ev-cmp { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ev-cmp li { display: grid; gap: 6px; padding: 10px; border-radius: 12px; border: 1px solid var(--border); }
+.ev-cmp li.best { border-color: #2f9e44; background: color-mix(in srgb, #2f9e44 6%, var(--surface)); }
+.ev-cmphead { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
+.ev-cmpprice { display: grid; justify-items: end; } .ev-cmpprice small { font-size: .7rem; }
+.ev-cmprow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .ev-cmprow input[type="number"] { width: 8em; flex: 1; min-width: 6em; }
+.ev-allin { display: inline-flex; gap: 4px; align-items: center; } .ev-allin input { width: 18px; height: 18px; }

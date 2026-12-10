@@ -1,0 +1,67 @@
+# Runs every job that is due according to its cron in config/jobs.yaml.
+# Free-tier sizing: one short run every 20 minutes (about 1 minute each when nothing is due) plus the
+# due jobs themselves: ~2,200 min/month. Public repos are unlimited; a private repo (2,000 free
+# min/month) should use "23 * * * *" (hourly) instead.
+name: cc-scheduled
+
+# The hourly schedule is OFF until the cloud setup in the README is done (otherwise every run fails
+# and GitHub emails you). To turn it on, uncomment the two schedule lines below.
+on:
+  # schedule:
+  #   - cron: "3,23,43 * * * *"   # every 20 min, off the top of the hour; jobs' own crons decide what runs
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cc-scheduled
+  cancel-in-progress: false
+
+jobs:
+  run-due:
+    # Skip (instead of failing) until the repository variable CC_WORKER_URL exists, i.e. until the
+    # Worker is deployed. A skipped run sends no failure email.
+    if: ${{ vars.CC_WORKER_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CC_STORE: remote
+      CC_NOTIFY: ntfy
+      CC_LOG_STDOUT: minimal
+      CC_LOG_FORMAT: json
+      CC_WORKER_URL: ${{ secrets.CC_WORKER_URL }}
+      CC_INGEST_SECRET: ${{ secrets.CC_INGEST_SECRET }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      CC_CONFIG_YAML: ${{ secrets.CC_CONFIG_YAML }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      CC_ACCESS_CLIENT_ID: ${{ secrets.CC_ACCESS_CLIENT_ID }}
+      CC_ACCESS_CLIENT_SECRET: ${{ secrets.CC_ACCESS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Plan
+        id: plan
+        run: |
+          node --disable-warning=ExperimentalWarning src/cli.js due --json > "$RUNNER_TEMP/due.json"
+          echo "count=$(jq 'length' "$RUNNER_TEMP/due.json")" >> "$GITHUB_OUTPUT"
+          echo "browser=$(jq -r 'any(.[]; .needsBrowser)' "$RUNNER_TEMP/due.json")" >> "$GITHUB_OUTPUT"
+          echo "Due: $(jq -c '[.[].id]' "$RUNNER_TEMP/due.json")"
+      - name: Install Chromium
+        if: steps.plan.outputs.browser == 'true'
+        uses: ./.github/actions/setup
+        with:
+          browser: "true"
+          deps: "false"
+      - name: Run due jobs
+        if: steps.plan.outputs.count != '0'
+        run: node --disable-warning=ExperimentalWarning src/cli.js scheduled
+      - name: Alert on workflow failure
+        if: failure()
+        run: node scripts/notify-workflow-failure.js
+        env:
+          WORKFLOW_NAME: cc-scheduled
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

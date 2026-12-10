@@ -1,0 +1,45 @@
+/* mapart: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.mab { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.mab-source, .mab-help { grid-column: 1 / -1; }
+@media (max-width: 820px) {
+  .mab { grid-template-columns: minmax(0, 1fr); }
+}
+.mab-source, .mab-preview, .mab-how, .mab-panel, .mab-paste, .mab-code { display: grid; gap: 10px; }
+.mab-src-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mab-upload { min-height: 52px; font-size: 1.05rem; }
+.mab-src-btns .btn { justify-content: center; text-align: center; padding-left: 6px; padding-right: 6px; }
+.mab-empty { aspect-ratio: 16 / 9; padding: 16px; text-align: center; }
+.mab-stats { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mab-panel { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.mab-panel > p { margin: 0; }
+.mab-code-sum { margin: 0; }
+.mab-pieces { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mab-pieces li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.mab-cmd { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 8px 10px; border-radius: 8px; background: var(--idle-bg); font: 13px/1.4 ui-monospace, Menlo, monospace; user-select: all; -webkit-user-select: all; }
+.mab-more summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.mab-more[open] { display: grid; gap: 8px; }
+.mab-help summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.mab-help h4 { margin: 8px 0 2px; }
+.mab-view { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--idle-bg); }
+.mab-cv { image-rendering: pixelated; max-width: 92%; max-height: 92%; height: auto; }
+.mab-tag { position: absolute; left: 8px; top: 8px; font-size: .78rem; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); }
+.mab-txt { min-height: 140px; font: 14px/1.4 ui-monospace, Menlo, monospace; resize: vertical; }
+.mab-xyz { border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px 10px; }
+.mab-xyz legend { font-weight: 600; font-size: .9rem; padding: 0 4px; }
+.mab-xyz-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mab-cmds { overflow-x: auto; margin: 6px 0 0; padding: 10px; border-radius: 8px; background: var(--idle-bg); font: 13px/1.5 ui-monospace, Menlo, monospace; }
+.mab-ok { color: var(--ok); }
+.mab-steps { display: grid; gap: 10px; padding-left: 20px; }
+.mab-steps p { margin: 2px 0 0; }
+.mab-more summary::before, .mab-help summary::before { content: '▸'; margin-right: 6px; }
+.mab-more[open] > summary::before, .mab-help[open] > summary::before { content: '▾'; }
+.mab-recent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mab-recent-list > li { border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; background: var(--bg); }
+.mab-recent-list > li > details[open] { display: grid; gap: 8px; padding-bottom: 8px; }
+.mab-recent-list summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.mab-recent-list details[open] > summary::before { content: '▾'; }
+.mab-save { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.mab-save p { margin: 0; }
+.mab-save-synced { color: var(--ok); font-weight: 600; }
+.mab-save-error { color: var(--warn); }
+.mab-save-none { color: var(--muted); }

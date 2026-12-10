@@ -1,0 +1,11 @@
+/* units: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.un-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.un-card { display: grid; gap: 8px; }
+.un-row { display: grid; gap: 4px; }
+.un-amount, .un-select { font: inherit; font-size: 1.05rem; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); min-height: 44px; }
+.un-swap-row { display: flex; justify-content: center; }
+.un-result { display: grid; gap: 2px; padding-top: 6px; border-top: 1px solid var(--border); }
+.un-big { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.un-all { list-style: none; padding: 0; margin: 0; display: grid; }
+.un-tz { display: grid; gap: 12px; }
+.un-tz input.un-select { font-size: 16px; }

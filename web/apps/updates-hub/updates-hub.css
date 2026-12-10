@@ -1,0 +1,3 @@
+/* updates: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.upd-hub-tabs { margin: 0 auto 12px; max-width: 520px; }
+.upd-hub-tabs .seg { white-space: nowrap; font-size: .8rem; padding-left: 2px; padding-right: 2px; }

@@ -1,0 +1,18 @@
+/* Checklists (apps/checklists/checklists.js). */
+.cl { display: grid; gap: 12px; }
+.cl-lists, .cl-items { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.cl-listrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.cl-icon { font-size: 1.4rem; }
+.cl-alldone { color: #2f9e44; font-weight: 700; }
+.cl-new { display: flex; gap: 8px; margin-top: 10px; } .cl-new input { flex: 1; min-width: 0; font: inherit; font-size: 16px; }
+.cl-page { display: grid; gap: 10px; }
+.cl-title { margin: 0; }
+.cl-titleedit { display: flex; gap: 8px; } .cl-titleedit input { font: inherit; font-size: 16px; flex: 1; min-width: 0; } .cl-titleedit .cl-iconin { flex: none; width: 3.2em; text-align: center; }
+.cl-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.cl-bar span { display: block; height: 100%; border-radius: inherit; background: #2f9e44; transition: width .2s; }
+.cl-items li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-bottom: 1px solid var(--border); }
+.cl-items label { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
+.cl-items input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; margin: 0; }
+.cl-items li.done label span { color: var(--muted); text-decoration: line-through; }
+.cl-acts { display: flex; gap: 2px; }
+.cl-danger { color: var(--danger, #c92a2a); }

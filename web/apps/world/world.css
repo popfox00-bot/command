@@ -1,0 +1,72 @@
+/* world: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.world-slot:empty { display: none; }
+.world-head h2, .world-head p { margin: 0; }
+.world-head .segmented { margin-top: 10px; }
+.world-stage { position: relative; padding: 6px; overflow: hidden; }
+.world-tools { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.world-tools .grow { flex: 1; }
+.world-pin, .world-place { display: grid; gap: 8px; }
+.world-pin h2, .world-place h2 { margin: 0; }
+.world-place p { margin: 0; }
+.world-pin .field { margin: 0; }
+.world-pin textarea { width: 100%; resize: vertical; }
+.world-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+.world-photos:empty { display: none; }
+.world-photo { margin: 0; }
+.world-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+.world-photo figcaption { display: flex; justify-content: space-between; align-items: center; padding-top: 2px; }
+.world-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; }
+.world-bio { line-height: 1.45; }
+.world-cities { display: grid; gap: 4px; }
+.world-cities .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.world-trivia { display: grid; gap: 12px; }
+.world-trivia h2 { margin: 0; }
+.world-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; }
+.world-game { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.world-game.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.world-game:disabled { opacity: .55; cursor: default; }
+.world-play { display: grid; gap: 10px; }
+.world-play .world-stage { padding: 0; }
+.world-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.world-bar p { margin: 2px 0 0; }
+.world-clock { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.world-count { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.world-count strong { font-size: 1.6rem; color: #2fb344; }
+.world-count strong { display: inline-block; }
+.world-answer { width: 100%; font-size: 1.1rem; min-height: 46px; margin: 0; }
+.world-result { margin: 0; font-weight: 600; }
+.world-scores { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 4px; }
+.world-scores li span { margin-left: 10px; }
+.world-ask { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 46px; font-size: 1.1rem; } .world-ask .btn { margin-left: auto; }
+.world-flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; max-height: 300px; overflow-y: auto; padding: 2px; }
+.world-flag { display: grid; justify-items: center; gap: 1px; padding: 4px 2px; border-radius: 8px; background: var(--idle-bg); text-align: center; }
+.world-flag-emoji { font-size: 1.8rem; line-height: 1.1; }
+.world-flag-name { font-size: .66rem; line-height: 1.15; color: var(--muted); overflow-wrap: anywhere; }
+.world-flag.got { background: color-mix(in srgb, #2fb344 22%, var(--surface)); } .world-flag.got .world-flag-name { color: var(--text); font-weight: 600; }
+.world-flag.miss { background: color-mix(in srgb, #e5484d 18%, var(--surface)); } .world-flag.miss .world-flag-name { color: var(--text); }
+/* 🧳 Trips. */
+.world-trip { display: grid; gap: 8px; }
+.world-trip h3 { margin: 6px 0 0; font-size: 1rem; }
+.world-trip-status { margin: 0; font-weight: 600; } .world-trip-status.now { color: #2f9e44; } .world-trip-status.upcoming { color: #7048e8; }
+.world-trip-dates .field { flex: 1 1 9rem; }
+.world-stops { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.world-stop { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.world-stop-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #7048e8; color: #fff; font-weight: 700; font-size: .8rem; }
+.world-stop-name { min-width: 0; }
+.world-stop-date { grid-column: 2; }
+.world-stop-acts { grid-column: 3; grid-row: 1 / span 2; display: flex; gap: 2px; }
+.world-pack { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.world-pack li { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--border); }
+.world-pack li label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.world-pack li.done label { color: var(--muted); text-decoration: line-through; }
+.world-packbar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.world-packbar span { display: block; height: 100%; border-radius: inherit; background: #2f9e44; }
+.world-triprow.now .small { color: #2f9e44; }
+.world-pack li input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; flex: none; margin: 0; padding: 0; }
+.world-pack li label { justify-content: flex-start; text-align: left; }
+.world-triprow { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+.world-triprow .law-row-name { white-space: normal; }
+.world-triprow .small { grid-column: 2; }
+.world-links { display: grid; gap: 6px; margin: 10px 0; padding: 10px; border-radius: 12px; background: color-mix(in srgb, #0f766e 6%, var(--surface)); }
+.world-links h3 { margin: 0; }
+.world-trip-budget { align-items: center; } .world-trip-lim { width: 8em; }

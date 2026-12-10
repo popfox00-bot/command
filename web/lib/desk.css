@@ -1,0 +1,106 @@
+/* The desk (lib/desk.js): loaded only on a computer. Its frame (body.desk-on, its colours) stays in styles.css. */
+/* The window. */
+.desk-window { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(62%, 1100px); height: 44%; border: 12px solid var(--frame); border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 18px rgb(0 0 0 / .25), 0 6px 18px rgb(0 0 0 / .18); z-index: 0; display: block; }
+.desk-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.desk-window-bars::before, .desk-window-bars::after { content: ''; position: absolute; background: var(--frame); }
+.desk-window-bars::before { left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); } .desk-window-bars::after { top: 50%; left: 0; right: 0; height: 8px; transform: translateY(-50%); }
+.desk-window-news { position: absolute; left: 10px; right: 10px; top: 8px; display: grid; gap: 5px; justify-items: start; pointer-events: none; }
+.desk-window-line, .desk-window-ahead { display: flex; flex-wrap: wrap; gap: 6px; }
+.desk-window-label, .desk-window-facts, .desk-window-alert, .desk-ahead { padding: 3px 9px; border-radius: 999px; background: rgb(0 0 0 / .38); color: #fff; font-size: .78rem; font-weight: 600; backdrop-filter: blur(4px); white-space: nowrap; }
+.desk-window-facts { font-weight: 500; } .desk-window-alert { background: rgb(190 40 30 / .78); } .desk-window-facts[hidden], .desk-window-alert[hidden] { display: none; }
+.desk-ahead { font-weight: 500; font-size: .72rem; } .desk-ahead strong { font-weight: 700; }
+/* The monitors. */
+.desk-monitors { position: absolute; left: 184px; right: 184px; top: 92px; bottom: 112px; display: flex; gap: 0; align-items: stretch; z-index: 1; }
+.dmon { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; transition: flex-grow .25s ease; }
+.dmon[hidden] { display: none; }
+/* (Touching: only the outer corners rounded; a thin seam between them.) */
+.dmon .dmon-bezel { border-radius: 0; } .dmon.first .dmon-bezel { border-top-left-radius: 14px; border-bottom-left-radius: 14px; } .dmon.last .dmon-bezel { border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
+.dmon:not(.last) .dmon-bezel { box-shadow: 0 14px 30px rgb(0 0 0 / .35), inset -1px 0 0 rgb(255 255 255 / .08); }
+/* (‹ back: big when the app fits its monitor; ⛶ full screen picked out when it doesn't.) */
+.dscreen.fits .dscreen-back { font-size: 1.15rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.dscreen.fits .dscreen-back::after { content: ' Apps'; font-size: .9rem; }
+.dscreen-full[hidden] { display: none; }
+.dscreen.squeezed .dscreen-full { animation: dfull-pulse 1.6s ease 2; }
+@keyframes dfull-pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 40%, transparent); } }
+.dscreen { position: relative; }
+/* Full screen: the app over the whole desk. */
+.desk-full { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--bg); }
+.desk-full[hidden] { display: none; }
+.desk-full-head { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.desk-full-back { font-size: 1.05rem; font-weight: 700; }
+.desk-full-host { flex: 1; min-height: 0; overflow: auto; padding: 16px max(16px, calc((100% - 1100px) / 2)); }
+.desk-full-host:has(.dscreen-frame) { padding: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .dmon { transition: none; } .dscreen.squeezed .dscreen-full { animation: none; } }
+.dmon-bezel { position: relative; flex: 1; min-height: 0; width: 100%; padding: 9px 9px 20px; border-radius: 14px; background: var(--bezel); box-shadow: 0 14px 30px rgb(0 0 0 / .35), inset 0 0 0 1px rgb(255 255 255 / .06); display: flex; }
+.dmon-led { position: absolute; bottom: 7px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #3ddc84; transform: translateX(-50%); box-shadow: 0 0 6px #3ddc84; }
+.dmon-neck { width: 54px; height: 30px; background: linear-gradient(90deg, #6b7079, #9aa0a8 45%, #5d626a); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+.dmon-foot { width: 190px; height: 10px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #a3a8b0, #5f646c); box-shadow: 0 4px 8px rgb(0 0 0 / .3); }
+.dscreen { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.dscreen.current { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent); }
+.dscreen-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--surface); min-height: 44px; }
+.dscreen-name { font-size: .92rem; } .dscreen-app { color: var(--muted); font-size: .88rem; } .dscreen-app:not(:empty)::before { content: '· '; }
+.dscreen-back { font-size: 1.4rem; text-decoration: none; color: var(--primary); padding: 0 6px; line-height: 1; } .dscreen-back[hidden] { display: none; }
+.dscreen-head .grow { flex: 1; }
+.dscreen-host { flex: 1; min-height: 0; overflow: auto; padding: 12px; overscroll-behavior: contain; }
+.dscreen.has-app:has(.dscreen-frame) .dscreen-host { padding: 0; overflow: hidden; }
+.dscreen-frame { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+.dscreen-home { display: grid; gap: 12px; align-content: start; }
+.dscreen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+/* The desk, and what's on it. */
+.desk-top { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; background: linear-gradient(180deg, color-mix(in srgb, var(--wood) 85%, #fff) 0, var(--wood) 10px, var(--wood2)); box-shadow: 0 -2px 0 rgb(0 0 0 / .15), inset 0 6px 10px rgb(255 255 255 / .08); z-index: 0; }
+.desk-item { position: absolute; bottom: 84px; z-index: 2; }
+.desk-clock { left: 18px; } .desk-cal { right: 18px; }
+/* The phone on its stand, behind the clock and above it: Sports. */
+.desk-phone { left: 22px; bottom: 150px; z-index: 1; display: grid; justify-items: center; }
+.dphone { position: relative; width: 150px; height: 300px; padding: 8px 6px; border-radius: 20px; background: #111316; box-shadow: 0 10px 20px rgb(0 0 0 / .35), inset 0 0 0 2px #2c2f35; transform: perspective(600px) rotateX(6deg); }
+.dphone.live { box-shadow: 0 10px 20px rgb(0 0 0 / .35), inset 0 0 0 2px #2c2f35, 0 0 14px rgb(229 72 77 / .55); }
+.dphone-notch { position: absolute; top: 9px; left: 50%; width: 34px; height: 7px; border-radius: 999px; background: #000; transform: translateX(-50%); z-index: 1; }
+.dphone-screen { display: flex; flex-direction: column; height: 100%; padding: 18px 6px 6px; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #1e6b3a, #134a28 60%, #0f3a20); color: #fff; }
+.dphone-top { display: flex; gap: 4px; align-items: center; font-size: .7rem; font-weight: 700; color: #fff; text-decoration: none; margin-bottom: 6px; }
+.dphone-list { display: grid; gap: 5px; overflow: hidden; align-content: start; }
+.dphone-game, .dphone-empty { display: grid; gap: 1px; padding: 5px 6px; border-radius: 8px; background: rgb(255 255 255 / .12); color: #fff; text-decoration: none; font-size: .66rem; line-height: 1.25; }
+.dphone-game strong { font-size: .72rem; } .dphone-game span { opacity: .85; } .dphone-game.live { background: rgb(229 72 77 / .35); }
+.dphone-stand { width: 80px; height: 38px; margin-top: -14px; background: linear-gradient(180deg, #9aa0a8, #5d626a); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); border-radius: 0 0 4px 4px; }
+.aclock { display: grid; justify-items: center; gap: 3px; padding: 10px 18px 8px; border: 0; border-radius: 14px 14px 10px 10px; background: linear-gradient(180deg, #2b2e35, #16181c); box-shadow: 0 8px 16px rgb(0 0 0 / .35); cursor: pointer; color: #ff5a4f; font-family: inherit; }
+.aclock-screen { display: flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #0b0c0e; box-shadow: inset 0 0 8px rgb(0 0 0 / .8); }
+.aclock-time { font: 700 2.7rem/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .04em; text-shadow: 0 0 10px rgb(255 90 79 / .6); font-variant-numeric: tabular-nums; }
+.aclock-ampm { font: 700 .85rem/1 ui-monospace, monospace; opacity: .85; }
+.dcal { position: relative; display: grid; justify-items: center; width: 150px; padding: 16px 10px 10px; border-radius: 8px; background: #fffdf8; color: #222; text-decoration: none; box-shadow: 0 8px 16px rgb(0 0 0 / .3); transform: perspective(500px) rotateX(8deg); }
+.dcal-rings { position: absolute; top: -6px; left: 0; right: 0; height: 14px; background: radial-gradient(circle at 25% 50%, #888 3px, transparent 4px), radial-gradient(circle at 75% 50%, #888 3px, transparent 4px); }
+.dcal-month { width: calc(100% + 20px); margin: -16px -10px 4px; padding: 6px 0 4px; border-radius: 8px 8px 0 0; background: #e5484d; color: #fff; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
+.dcal-day { font-size: 2.6rem; font-weight: 800; line-height: 1; } .dcal-weekday { font-size: .82rem; font-weight: 600; color: #555; }
+.dcal-next { width: 100%; margin: 6px 0 0; padding: 6px 0 0; list-style: none; border-top: 1px dashed #ccc; display: grid; gap: 4px; } .dcal-next[hidden] { display: none; }
+.dcal-ev { display: grid; font-size: .68rem; line-height: 1.25; color: #555; text-align: left; min-width: 0; }
+.dcal-ev strong { color: #222; font-size: .72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dcal-ev span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A monitor's category, ◀ ▶ to change it; its box to merge it with another (top right). */
+.dscreen-arrow { border: 0; background: transparent; color: var(--muted); font-size: .8rem; padding: 4px 6px; border-radius: 6px; cursor: pointer; line-height: 1; }
+.dscreen-arrow:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.dscreen-merge-wrap { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
+.dscreen-merge { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.desk.merge-picking .dscreen-merge-wrap { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent); animation: dmerge-pulse 1.2s ease infinite; }
+.dmon.merge-waiting .dscreen-merge-wrap { animation: none; background: color-mix(in srgb, var(--primary) 18%, transparent); }
+@keyframes dmerge-pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 25%, transparent); } }
+/* Car keys on a hook, on the wall at the top left (Garage). */
+.desk-keys { position: absolute; top: 18px; left: 46px; z-index: 2; }
+.dkeys { display: block; width: 80px; height: 182px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .3)); transform-origin: 50% 10%; transition: transform .2s; }
+.dkeys:hover { transform: rotate(-6deg); } .dkeys svg { width: 100%; height: 100%; display: block; }
+/* A calculator on the desk, in front of the right-hand monitor (Calculator). */
+/* (Lying between the middle and right monitors' feet, in front of the Dock's height: nearest the right monitor.) */
+.desk-calc { left: calc(184px + 2 * (100% - 368px) / 3 - 34px); bottom: 64px; z-index: 3; width: 84px; height: 124px; }
+.dcalc { position: relative; display: block; width: 84px; height: 124px; transform: perspective(420px) rotateX(50deg) rotateZ(-14deg); transform-origin: 50% 100%; transition: transform .2s; }
+.dcalc:hover { transform: perspective(420px) rotateX(44deg) rotateZ(-14deg) translateY(-3px); }
+.dcalc-shadow { position: absolute; left: -6px; right: -10px; bottom: -4px; height: 54px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .45), transparent); transform: rotate(-8deg); pointer-events: none; }
+.dcalc svg { width: 100%; height: 100%; display: block; }
+.aclock { text-decoration: none; }
+/* The keys' choice: Garage or Parking. */
+.dkeys-menu { position: absolute; top: 40px; left: calc(100% + 4px); display: grid; gap: 4px; min-width: 140px; padding: 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 24px rgb(0 0 0 / .3); z-index: 30; }
+.dkeys-menu[hidden] { display: none; }
+.dkeys-pick { display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; }
+.dkeys-pick:hover, .dkeys-pick:focus-visible { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+@media (prefers-reduced-motion: reduce) { .desk.merge-picking .dscreen-merge-wrap { animation: none; } .dkeys, .dcalc { transition: none; } }
+/* (A crowded monitor header stays on one line: the app's name shortened first.) */
+.dscreen-back { white-space: nowrap; flex: none; }
+.dscreen-name { white-space: nowrap; }
+.dscreen-app { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.dscreen-head .grow { flex: 0 1 0; }

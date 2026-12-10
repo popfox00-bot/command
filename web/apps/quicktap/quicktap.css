@@ -1,0 +1,8 @@
+/* Quick Tap (apps/quicktap/quicktap.js). */
+.qt { display: grid; gap: 12px; }
+.qt-pad { display: grid; place-content: center; gap: 8px; min-height: min(56vh, 460px); width: 100%; border: 0; border-radius: 22px; color: #fff; font: inherit; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: #364fc7; }
+.qt-pad strong { font-size: 2.2rem; letter-spacing: .02em; } .qt-pad span { font-size: 1rem; opacity: .9; }
+.qt-pad.wait { background: #c92a2a; } .qt-pad.go { background: #2f9e44; } .qt-pad.early { background: #e67700; } .qt-pad.between { background: #495057; } .qt-pad.done { background: #5f3dc4; }
+.qt-rounds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.qt-round { display: grid; place-items: center; min-height: 40px; border-radius: 10px; border: 1px solid var(--border); font-variant-numeric: tabular-nums; color: var(--muted); }
+.qt-round.on { color: var(--text); font-weight: 700; border-color: var(--primary); }

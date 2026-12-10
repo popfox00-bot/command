@@ -1,0 +1,30 @@
+/* Budget (apps/budget/budget.js). */
+.bd { display: grid; gap: 12px; }
+.bd-monthbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bd-monthbar h2 { margin: 0; font-size: 1.15rem; }
+.bd-total { margin: 8px 0 6px; font-size: 1.1rem; } .bd-total strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.bd-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.bd-bar.big { height: 12px; }
+.bd-bar span { display: block; height: 100%; border-radius: inherit; background: #2f9e44; }
+.bd-bar.over span { background: #e03131; }
+.bd-add { display: grid; gap: 8px; }
+.bd-addrow { display: flex; gap: 8px; }
+.bd-addrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; }
+.bd-amount { font-size: 1.3rem !important; font-weight: 700; }
+.bd-cats .chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.bd-catlist, .bd-entries, .bd-limits { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bd-catline { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.bd-catnum { font-variant-numeric: tabular-nums; color: var(--muted); }
+.bd-catlist li.over .bd-catnum { color: #e03131; font-weight: 700; }
+.bd-chart { width: 100%; height: auto; display: block; }
+.bd-chart rect { fill: color-mix(in srgb, var(--primary) 45%, transparent); } .bd-chart rect.on { fill: var(--primary); }
+.bd-chart text { fill: var(--muted); font-size: 11px; }
+.bd-day h3 { margin: 8px 0 4px; font-size: .85rem; color: var(--muted); }
+.bd-entries { gap: 4px; }
+.bd-entries li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--border); }
+.bd-etext { display: grid; flex: 1; min-width: 0; } .bd-etext .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-limits li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bd-limits input { width: 7em; font: inherit; font-size: 16px; text-align: right; }
+.bd-garage { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.bd-garage input { width: 20px; height: 20px; min-height: 0; flex: none; }
+.bd-add p:empty { display: none; }

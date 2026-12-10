@@ -1,0 +1,28 @@
+/* GTA (apps/gta/gta.js): the map of Leonida, its search, filters and the place chosen. */
+.gta { display: grid; gap: 12px; --gta-sea: #2b86a8; --gta-shallow: #5fb7c9; --gta-land: #ece4cf; --gta-sand: #f3d999; --gta-park: #a9d18e; --gta-urban: #ddd5c4; --gta-building: #c4b9a5; --gta-road: #ffffff; --gta-highway: #f4a93a; --gta-text: #1d2a33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gta { --gta-sea: #0f3a4f; --gta-shallow: #1d5f73; --gta-land: #3a3b37; --gta-sand: #6b5d3a; --gta-park: #3f5a35; --gta-urban: #4a4a46; --gta-building: #5b5a54; --gta-road: #8d9196; --gta-highway: #c98a2e; --gta-text: #f0f0f0; } }
+:root[data-theme="dark"] .gta { --gta-sea: #0f3a4f; --gta-shallow: #1d5f73; --gta-land: #3a3b37; --gta-sand: #6b5d3a; --gta-park: #3f5a35; --gta-urban: #4a4a46; --gta-building: #5b5a54; --gta-road: #8d9196; --gta-highway: #c98a2e; --gta-text: #f0f0f0; }
+.gta-head { display: grid; gap: 10px; }
+.gta-head .card-head { flex-wrap: wrap; gap: 8px; }
+.gta-search { width: 100%; }
+.gta-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.gta-results:empty { display: none; }
+.gta-result { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.gta-result > span:first-child { grid-row: 1 / span 2; align-self: center; text-align: center; }
+.gta-result strong, .gta-result .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gta-stage { padding: 0; overflow: hidden; position: relative; }
+.gta-map { display: block; width: 100%; height: min(70vh, 640px); touch-action: none; background: var(--gta-sea); outline: none; }
+.gta-map:focus-visible { box-shadow: inset 0 0 0 3px var(--primary); }
+.gta-tools { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.gta-tools .grow { flex: 1; }
+.gta-card h2 { margin: 0; }
+.gta-about { margin: 6px 0; line-height: 1.45; }
+.gta-filters summary { cursor: pointer; font-weight: 700; }
+.gta-filters[open] summary { margin-bottom: 10px; }
+.gta-access { margin-bottom: 10px; flex-wrap: wrap; }
+.gta-kinds { display: grid; gap: 10px; }
+.gta-group { border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px 8px; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 12px; }
+.gta-group legend { padding: 0 4px; font-weight: 700; }
+.gta-kind { display: grid; grid-template-columns: auto 24px minmax(0, 1fr) auto; gap: 6px; align-items: center; font-size: .88rem; min-height: 32px; }
+.gta-dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: .72rem; }
+.gta-credit a { color: inherit; }

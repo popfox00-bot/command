@@ -1,0 +1,10 @@
+/* Behavior Packs (apps/minecraft/behavior.js). */
+.bp { display: grid; gap: 12px; }
+.bp h3 { margin: 0 0 6px; }
+.bp-new { display: grid; gap: 10px; } .bp-new p { margin: 0; }
+.bp-new .btn { display: inline-flex; align-items: center; gap: 4px; }
+.bp-text { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); resize: vertical; }
+.bp-note { margin: 0; }
+.bp-list { list-style: none; padding: 0; margin: 0; display: grid; }
+.bp-row { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); }
+.bp-body { flex: 1; display: grid; gap: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
