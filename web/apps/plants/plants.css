@@ -1,0 +1,19 @@
+/* Plants (apps/plants/plants.js). */
+.pl { display: grid; gap: 12px; }
+.pl-sum h2 { margin: 0; }
+.pl-list, .pl-log { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pl-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.pl-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.pl-text { display: grid; min-width: 0; }
+.pl-thumb { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, #2f9e44 14%, var(--surface)) center / cover no-repeat; font-size: 1.4rem; }
+.pl-thumb.big { width: 96px; height: 96px; border-radius: 18px; font-size: 2.6rem; }
+.pl-due.over { color: #e03131; font-weight: 700; } .pl-due.today { color: #e8590c; font-weight: 700; } .pl-due.soon { color: #2f9e44; }
+.pl-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.pl-add > input { flex: 1 1 10rem; min-width: 0; font: inherit; font-size: 16px; }
+.pl-every { display: flex; align-items: center; gap: 4px; } .pl-every input { width: 4em; font: inherit; font-size: 16px; text-align: center; }
+.pl-page { display: grid; gap: 10px; }
+.pl-head { display: flex; gap: 14px; align-items: center; } .pl-head h2 { margin: 0; } .pl-head p { margin: 2px 0 8px; }
+.pl-file { position: absolute; width: 1px; height: 1px; opacity: 0; } .pl-photo-btn { position: relative; }
+.pl-page h3 { margin: 6px 0 0; font-size: 1rem; }
+.pl-log li { display: flex; justify-content: space-between; min-height: 36px; align-items: center; border-bottom: 1px solid var(--border); }
+.pl-remove { justify-self: start; }

@@ -1,0 +1,35 @@
+/* Bills (apps/bills/bills.js). */
+.bl { display: grid; gap: 12px; }
+.bl-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bl-tile { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: color-mix(in srgb, var(--primary) 6%, var(--surface)); text-align: center; }
+.bl-tile strong { font-size: 1.15rem; }
+.bl-split { display: flex; height: 8px; margin-top: 10px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.bl-split-bills { background: #e8590c; } .bl-split-subs { background: #7950f2; }
+.bl-sum p { margin: 6px 0 0; } .bl-msg { color: #2f9e44; font-weight: 600; }
+.bl-alert { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #e03131 12%, var(--surface)); color: #c92a2a; font-weight: 700; }
+.bl-trials h3 { margin: 0 0 4px; } .bl-trials p { margin: 2px 0; }
+.bl-up, .bl-all, .bl-hist, .bl-cats { display: grid; gap: 0; margin: 6px 0 0; padding: 0; list-style: none; }
+.bl-row, .bl-all li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.bl-all li.off { opacity: .6; }
+.bl-open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 10px 2px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.bl-icon { font-size: 1.5rem; width: 34px; text-align: center; flex: none; }
+.bl-text { display: grid; min-width: 0; flex: 1; } .bl-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl-amt { display: grid; justify-items: end; font-weight: 700; white-space: nowrap; } .bl-amt small { font-weight: 500; }
+.bl-due.late { color: #e03131; font-weight: 700; } .bl-due.today { color: #e8590c; font-weight: 700; } .bl-due.soon { color: #f08c00; }
+.bl-auto { white-space: nowrap; }
+.bl-filter { margin: 4px 0; }
+.bl-cats li { display: grid; grid-template-columns: minmax(0, 9em) 1fr auto; gap: 8px; align-items: center; padding: 5px 0; }
+.bl-catbar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 15%, transparent); overflow: hidden; } .bl-catbar span { display: block; height: 100%; background: #e8590c; }
+.bl-form { display: grid; gap: 10px; }
+.bl-namerow { display: grid; grid-template-columns: 70px 1fr; gap: 8px; } .bl-iconin { text-align: center; font-size: 1.3rem; }
+.bl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bl-check { display: flex; align-items: center; gap: 6px; font-size: .95rem; }
+.bl-starters { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+.bl-starter { display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.bl-page { display: grid; gap: 10px; } .bl-head { display: flex; gap: 12px; align-items: center; } .bl-head h2 { margin: 0; } .bl-head p { margin: 2px 0 0; }
+.bl-bigicon { font-size: 2.6rem; }
+.bl-status { margin: 0; font-weight: 700; } .bl-status.late { color: #e03131; } .bl-status.today { color: #e8590c; }
+.bl-payrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .bl-payamt { width: 7em; }
+.bl-note { margin: 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--muted) 8%, transparent); white-space: pre-wrap; }
+.bl-hist li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.bl-danger { color: #e03131; }

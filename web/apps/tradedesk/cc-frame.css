@@ -1,0 +1,12 @@
+/* Command additions to Trade Desk (copied from the tradedesk repository; its page otherwise
+   unchanged): a way back Home. */
+.cc-home {
+  display: block; max-width: 1180px; margin: 0 auto; padding: 12px 24px 0;
+  color: #e8a33d; font-weight: 700; font-size: 15px; text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+
+/* Every text box and picker at 16px (none here is meant to be bigger): iPhone Safari zooms into smaller
+   ones when tapped, and the page stays zoomed in. */
+input, select, textarea { font-size: 16px !important; }

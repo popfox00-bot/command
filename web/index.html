@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="ns.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://cdn.modrinth.com https://s1.ticketm.net https://seatgeek.com; media-src 'self' blob: https:; font-src 'self'; connect-src 'self' https: blob: data: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Command">
+  <title>Command</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="title">Command</h1>
+    <button id="assist" class="icon-btn assist-btn" type="button" aria-label="Assistant: say or type what to do" aria-haspopup="dialog" title="Assistant (⌘/Ctrl + K)"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+    <button id="version" class="version-tag" type="button" hidden aria-haspopup="dialog"></button>
+    <a id="home-settings" class="icon-btn home-settings" href="#/settings" aria-label="Settings" hidden><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
+    <div class="topbar-actions" id="jobs-actions" hidden>
+      <button id="refresh" class="icon-btn" aria-label="Refresh">⟳</button>
+      <button id="open-settings" class="icon-btn" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+  </header>
+
+  <button id="update" class="update-bar" hidden>A new version is ready. Tap to reload.</button>
+  <dialog id="versions" class="versions" aria-labelledby="versions-title"></dialog>
+
+  <section id="view-home" class="view" hidden>
+    <div id="home-extras" class="home-extras"></div>
+    <nav id="app-grid" class="home-cats" aria-label="Apps"></nav>
+  </section>
+  <section id="view-app" class="view" hidden>
+    <a href="#/" class="back">‹ Home</a>
+    <div id="app-host"></div>
+  </section>
+
+  <section id="view-jobs" class="view" hidden>
+    <a href="#/settings" class="back">‹ Settings</a>
+    <div id="banner" class="banner" hidden></div>
+    <main id="jobs" class="jobs" aria-live="polite">
+      <p class="muted center">Loading…</p>
+    </main>
+    <footer class="foot muted" id="updated"></footer>
+  </section>
+
+
+  <dialog id="settings">
+    <form method="dialog" class="sheet" id="settings-form">
+      <h2>Settings</h2>
+      <label>Worker URL
+        <input id="worker-url" type="url" inputmode="url" autocomplete="off" placeholder="https://command.example.workers.dev" required>
+      </label>
+      <label>API token
+        <input id="api-token" type="password" autocomplete="off" placeholder="CC_API_TOKEN" required>
+      </label>
+      <p class="muted small">The token is stored only on this device. Anyone with this device unlocked can use it; revoke it by changing the Worker secret.</p>
+      <div class="row">
+        <button type="button" id="test-connection" class="btn">Test</button>
+        <span id="test-result" class="small"></span>
+      </div>
+      <div class="row end">
+        <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+        <button value="save" id="save-settings" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="run-detail">
+    <div class="sheet">
+      <div class="row space"><h2 id="run-title">Run</h2><button class="icon-btn" id="close-run" aria-label="Close">✕</button></div>
+      <dl id="run-meta" class="meta"></dl>
+      <h3>Log</h3>
+      <pre id="run-log" class="log"></pre>
+    </div>
+  </dialog>
+
+  <template id="job-card">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="job-name"></h2>
+          <p class="job-desc muted small"></p>
+        </div>
+        <span class="pill"></span>
+      </div>
+      <p class="job-status small"></p>
+      <p class="job-error small" hidden></p>
+      <div class="row space">
+        <button class="btn primary run-now">Run now</button>
+        <button class="btn ghost toggle">Details</button>
+      </div>
+      <section class="details" hidden>
+        <div class="tabs" role="tablist"></div>
+        <ul class="items"></ul>
+        <h3 class="small muted">Recent runs</h3>
+        <ul class="runs"></ul>
+      </section>
+    </article>
+  </template>
+</body>
+</html>

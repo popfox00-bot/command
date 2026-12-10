@@ -1,0 +1,72 @@
+/* Command additions to WorldAtlas (built from the minecraft repository; its page otherwise
+   unchanged): a way back Home, at the bottom left beside the map's Legend (its tools fill the top), and
+   a phone-friendlier look. */
+.cc-home {
+  position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: calc(8px + env(safe-area-inset-bottom));
+  z-index: 1200; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border-radius: 10px; background: var(--panel, #fff); color: var(--accent, #1d4ed8); border: 1px solid var(--line, #ddd);
+  font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+/* Tutorials (farm designs: videos, supply lists, 3D layers: tutorials/), above Home (clear of the Legend). */
+.cc-tutorials {
+  position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: calc(56px + env(safe-area-inset-bottom));
+  z-index: 1200; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border-radius: 10px; background: var(--panel, #fff); color: var(--accent, #1d4ed8); border: 1px solid var(--line, #ddd);
+  font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+/* (Out of the way while a panel is up: it would sit over the panel's buttons.) */
+body:has(.sheet.open) .cc-home, body:has(.sheet.open) .cc-tutorials { display: none; }
+
+/* Every text box and picker at 16px: iPhone Safari zooms into smaller ones when they're tapped, and the
+   page then stays zoomed in (the map's own pinch zoom is unaffected). */
+input, select, textarea { font-size: 16px !important; }
+
+/* On a phone: bigger, clearer buttons. */
+@media (max-width: 759px), (pointer: coarse) {
+  :root { --tap: 48px; }
+  body { font-size: 15px; }
+  button.icon { border-width: 1.5px; border-radius: 10px; }
+  button.icon svg { width: 23px; height: 23px; stroke-width: 1.8; }
+  .tab { font-size: 16px; padding: 0 16px; }
+  .field > span, .hint, .mitem-sub, .ro-sub, .ro-what, .sheet h3 { font-size: 13px; }
+  .sheet-head h2 { font-size: 18px; }
+  .sheet button.find-row { font-size: 14px; min-height: 44px; }
+  .readout button.small, .banner button.small, .sheet button.small { min-height: 44px; padding: 0 14px; }
+}
+/* On a narrow phone: the tools in one row across the top (they share its width, none cut off), then the
+   Overworld / Nether / End tabs, then the Go to box across the width. */
+@media (max-width: 759px) {
+  .topbar { gap: 8px; }
+  .topbar > button.icon:first-child { order: 0; flex: 0 0 var(--tap); }
+  .top-actions { order: 1; flex: 1 1 calc(100% - var(--tap) - 8px); margin-left: 0; justify-content: space-between; gap: 6px; min-width: 0; }
+  .top-actions button.icon { flex: 1 1 0; width: auto; max-width: 56px; }
+  .tabs { order: 2; }
+  .goto { order: 3; flex: 1 1 100%; }
+}
+/* The map's readout (the coordinates) sits above ‹ Minecraft, on a phone and on a computer alike, so the link never
+   covers it. */
+body:not(:has(.sheet.open)) .readout { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 56px); }
+
+/* 🌍 Worlds (cc-worlds.js), at the top of WorldAtlas's Settings, in its own colours (light and dark). */
+.cc-worlds { display: grid; gap: 10px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--line); color: var(--text); }
+.cc-worlds h3 { margin: 0; }
+.cc-worlds .hint, .cc-worlds-msg { margin: 0; }
+.cc-worlds-msg { font-size: 13px; color: var(--danger); }
+.cc-worlds-msg:empty { display: none; }
+.cc-worlds-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cc-worlds-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); }
+.cc-worlds-list li.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cc-worlds-what { display: grid; min-width: 0; } .cc-worlds-what strong { color: var(--text); } .cc-worlds-what span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.cc-worlds-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.cc-worlds button { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
+.cc-worlds button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.cc-worlds button.danger { color: var(--danger); }
+.cc-worlds-new { display: grid; gap: 8px; }
+.cc-worlds-new strong { color: var(--text); }
+.cc-worlds-new input, .cc-worlds-new select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.cc-worlds-new input::placeholder { color: var(--muted); }
+.cc-worlds-seed { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.cc-worlds-backup { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cc-worlds-backup strong { color: var(--text); }
+.cc-worlds-backup .cc-worlds-acts { justify-content: flex-start; }
+.cc-worlds-restore:empty { display: none; }

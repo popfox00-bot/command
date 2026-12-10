@@ -1,0 +1,25 @@
+/* storage: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.stg { display: grid; gap: 12px; }
+.stg-card h2 { margin-top: 0; }
+.stg-h { margin: 16px 0 4px; font-size: .95rem; }
+.stg-pie-wrap { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 16px; align-items: center; margin: 8px 0 12px; }
+@media (max-width: 480px) {
+  .stg-pie-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .stg-legend { width: 100%; }
+}
+.stg-pie { width: 100%; max-width: 200px; height: auto; }
+.stg-pie-track { fill: none; stroke: color-mix(in srgb, var(--text) 10%, transparent); stroke-width: 34; }
+.stg-pie-slice { fill: none; stroke-width: 34; }
+.stg-pie-total { font-size: 20px; font-weight: 700; fill: var(--text); font-variant-numeric: tabular-nums; }
+.stg-pie-sub { font-size: 11px; fill: var(--muted); }
+.stg-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stg-legend li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: .9rem; }
+.stg-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.stg-legend-size, .stg-row-size { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.stg-list, .stg-items { list-style: none; margin: 0; padding: 0; }
+.stg-row { border-bottom: 1px solid var(--border); }
+.stg-row:last-child { border-bottom: 0; }
+.stg-row details[open] { padding-bottom: 10px; }
+.stg-items li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0 4px 12px; font-size: .85rem; overflow-wrap: anywhere; }
+.stg-explain { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.stg-explain li { line-height: 1.45; }

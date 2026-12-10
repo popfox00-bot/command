@@ -1,0 +1,24 @@
+/* Build from scratch (pixel-editor.js): a texture drawn a pixel at a time, full screen like the photo editor. */
+body.px-open { overflow: hidden; }
+.px { position: fixed; inset: 0; z-index: 70; background: #121417; color: #f4f4f5; display: flex; flex-direction: column; gap: 8px; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.px-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top)) 0 0; margin: 0 -4px; }
+.px-cancel, .px-done { font: inherit; font-weight: 600; background: none; border: 0; color: #f4f4f5; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.px-done { color: #4aa3ff; }
+.px-stage { display: flex; gap: 12px; justify-content: center; align-items: flex-start; }
+.px-grid { display: block; touch-action: none; cursor: crosshair; border-radius: 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); image-rendering: pixelated; }
+.px-tile { display: block; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); background: repeating-conic-gradient(#d9d9d9 0 25%, #f4f4f4 0 50%) 0 0 / 12px 12px; }
+.px-tools { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.px-tool { display: grid; justify-items: center; gap: 1px; min-width: 46px; min-height: 48px; padding: 4px 6px; border-radius: 10px; border: 1px solid transparent; background: rgb(255 255 255 / .07); color: #f4f4f5; font: inherit; cursor: pointer; }
+.px-tool > span:first-child { font-size: 1.15rem; line-height: 1.2; }
+.px-tlabel { font-size: .68rem; color: #a1a1aa; }
+.px-tool.active { background: #f4f4f5; color: #121417; } .px-tool.active .px-tlabel { color: #3f3f46; }
+.px-colors { justify-content: center; gap: 6px; }
+.px-colors .swatch { width: 28px; height: 28px; }
+.px-colors .px-used { border-radius: 6px; }
+.px-extras { display: grid; gap: 8px; justify-items: center; }
+.px-row { display: flex; gap: 10px 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.px-extras .btn { display: inline-flex; align-items: center; gap: 4px; }
+.px-check { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; } .px-check input { width: 20px; height: 20px; }
+.px-size { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; }
+.px-size select { font: inherit; font-size: 16px; padding: 4px 6px; border-radius: 8px; }
+.px-note { margin: 0; text-align: center; color: #a1a1aa; }

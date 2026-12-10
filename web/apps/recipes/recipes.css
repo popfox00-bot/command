@@ -1,0 +1,30 @@
+/* Recipes (apps/recipes/recipes.js). */
+.rc { display: grid; gap: 12px; }
+.rc-top { display: grid; gap: 10px; }
+.rc-search, .rc-form input, .rc-form textarea, .rc-paste { width: 100%; font: inherit; font-size: 16px; }
+.rc-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.rc-row { display: grid; gap: 2px; width: 100%; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rc-recipe, .rc-form, .rc-cook { display: grid; gap: 10px; }
+.rc-recipe h3 { margin: 6px 0 0; font-size: 1rem; }
+.rc-title { margin: 0; font-size: 1.4rem; }
+.rc-servebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rc-serves { font-weight: 700; min-width: 6.5em; text-align: center; }
+.rc-ings { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rc-ings li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.rc-ings label { display: flex; gap: 10px; align-items: flex-start; }
+.rc-ings input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; flex: none; margin: 2px 0 0; }
+.rc-ings li.got label { color: var(--muted); text-decoration: line-through; }
+.rc-steps { display: grid; gap: 8px; margin: 0; padding-left: 1.4em; line-height: 1.45; }
+.rc-notes { margin: 0; white-space: pre-wrap; }
+.rc-danger { color: var(--danger, #c92a2a); }
+.rc-stepno { margin: 0; color: var(--muted); font-weight: 600; }
+.rc-progress { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.rc-progress span { display: block; height: 100%; background: var(--primary); }
+.rc-bigstep { margin: 8px 0; font-size: 1.45rem; line-height: 1.45; font-weight: 600; min-height: 6em; }
+.rc-cooknav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rc-cooknav .btn { min-height: 56px; font-size: 1.1rem; }
+.rc-cost { margin: 4px 0 0; }
+.rc-cooked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #2f9e44 12%, var(--surface)); font-weight: 600; }
+.rc-prices { list-style: none; margin: 8px 0; padding: 0; display: grid; }
+.rc-prices li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.rc-price { width: 6.5em; flex: none; }

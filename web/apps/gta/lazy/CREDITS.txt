@@ -1,0 +1,7 @@
+Map data from Open GTA 6 Map (fbritoferreira), https://github.com/fbritoferreira/gta6
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Changes: shapes simplified, coordinates rounded, locations and places merged, screenshots and sources left out
+(scripts/build-gta.mjs, from the repository as of commit b57d65c, 2 December 2026). No map tiles or screenshots are used.
+
+This is a fan-made companion map. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
+Grand Theft Auto and related names belong to their owners.

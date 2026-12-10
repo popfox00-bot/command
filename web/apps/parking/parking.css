@@ -1,0 +1,33 @@
+/* Parking (apps/parking/parking.js). */
+.park { display: grid; gap: 12px; }
+.park-search { display: grid; gap: 10px; }
+.park-q { width: 100%; font: inherit; font-size: 16px; }
+.park-where { margin: 0; }
+.park-picks { display: grid; gap: 6px; }
+.park-pick { display: grid; gap: 1px; width: 100%; padding: 10px 12px; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.park-pick:hover { border-color: var(--primary); } .park-pick span { color: var(--muted); font-size: .82rem; }
+.park-card h3 { margin: 0 0 4px; }
+.park-list { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: spot; }
+.park-spot { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; counter-increment: spot; }
+.park-spot-top { display: flex; gap: 8px; align-items: baseline; }
+.park-spot-top::before { content: counter(spot); display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: #1d4ed8; color: #fff; font-weight: 700; font-size: .8rem; }
+.park-spot-top strong { flex: 1; min-width: 0; }
+.park-rate { flex: none; padding: 2px 8px; border-radius: 999px; font-size: .82rem; font-weight: 700; background: color-mix(in srgb, var(--muted) 16%, transparent); }
+.park-rate.known { background: color-mix(in srgb, #2f9e44 22%, transparent); color: color-mix(in srgb, #2f9e44 70%, var(--text)); }
+.park-meta { color: var(--muted); font-size: .84rem; }
+.park-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.park-recent .chips { margin: 4px 0; }
+.park-spot-card { display: grid; gap: 8px; }
+.park-spot-card h3 { margin: 0; }
+.park-spot-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.park-spot-note { width: 100%; font: inherit; font-size: 16px; }
+.park-spot-photo { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+.park-spot-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.park-spot-photo-btn { position: relative; }
+.park-meter { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); }
+.park-meter .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.park-meter-left { font-weight: 700; font-variant-numeric: tabular-nums; }
+.park-meter.soon { border-color: #f59f00; background: color-mix(in srgb, #f59f00 12%, transparent); }
+.park-meter.out { border-color: #e03131; background: color-mix(in srgb, #e03131 12%, transparent); }
+.park-spot-min { width: 5.5em; font: inherit; font-size: 16px; padding: 6px 8px; }
+.park-spot-clear { justify-self: start; }

@@ -1,0 +1,1 @@
+{"type":"Topology","bbox":[12.452714,41.902752,12.454035,41.903915],"transform":{"scale":[1.3211321132103384e-7,1.1631163116294117e-7],"translate":[12.452714,41.902752]},"objects":{"regions":{"type":"GeometryCollection","geometries":[{"type":"Polygon","arcs":[[0]],"properties":{"name":"Vatican","type":""}}]}},"arcs":[[[2399,9999],[7600,-9999],[-9999,2270],[2399,7729]]]}

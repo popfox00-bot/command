@@ -1,0 +1,74 @@
+/* garage: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.gar { display: grid; gap: 12px; }
+.gar-head { display: grid; gap: 10px; }
+.gar-title { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.gar-title h2 { margin: 0; }
+.gar-title p { margin: 0; }
+.gar-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-size: 1.5rem; background: linear-gradient(160deg, #a1a1aa, #3f3f46); flex: none; }
+.gar-stats { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gar-odo { display: flex; align-items: center; gap: 6px; }
+.gar-odo input { width: 7.5em; margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.gar-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge.gar-b-over { background: var(--bad-bg); color: var(--bad); }
+.badge.gar-b-soon { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+.badge.gar-b-ok { background: var(--ok-bg); color: var(--ok); }
+.gar-add { display: grid; gap: 8px; }
+.gar-add h2 { margin: 0; }
+.gar-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+.gar-pane { display: grid; gap: 10px; }
+.gar-pane > p { margin: 0; }
+.gar-list, .gar-recalls, .gar-videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gar-job { display: grid; gap: 4px; border-left: 4px solid var(--border); }
+.gar-job p, .gar-part-row p, .gar-recalls p { margin: 0; }
+.gar-job .row { margin-top: 4px; }
+.gar-overdue { border-left-color: var(--bad); }
+.gar-overdue .gar-due { color: var(--bad); font-weight: 700; }
+.gar-soon { border-left-color: var(--warn); }
+.gar-soon .gar-due { color: var(--warn); font-weight: 700; }
+.gar-ok { border-left-color: var(--ok); }
+.gar-note { font-style: italic; }
+.gar-part-row { display: grid; gap: 4px; }
+.gar-part-row .row { margin-top: 2px; }
+.gar-recalls li { padding: 8px 0; border-top: 1px solid var(--border); }
+.gar-recalls li:first-child { border-top: 0; padding-top: 0; }
+.gar-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.gar-find input { margin: 0; }
+.gar-stage { position: relative; padding: 0; overflow: hidden; }
+.gar-canvas { display: block; width: 100%; height: min(64vw, 400px); background: radial-gradient(ellipse at 50% 35%, var(--surface), var(--idle-bg)); touch-action: none; }
+.gar-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.gar-stage-foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--border); }
+.gar-part { display: grid; gap: 6px; }
+.gar-part h2 { margin: 0; }
+.gar-part > p { margin: 0; }
+.gar-sub { margin: 6px 0 0; font-size: .92rem; }
+.gar-video { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; background: var(--bg); }
+.gar-play { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 8px; background: #e62117; color: #fff; font-size: .8rem; }
+.gar-video-text { display: grid; min-width: 0; }
+.gar-video-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gar-kept { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.gar-keep { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.gar-keep input { margin: 0; }
+.gar-log summary { cursor: pointer; font-weight: 600; }
+.gar-log ul { margin: 8px 0 0; padding-left: 18px; }
+.gar-specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 8px 0 0; }
+.gar-specs dt { font-weight: 600; color: var(--muted); font-size: .9rem; }
+.gar-specs dd { margin: 0; font-size: .92rem; }
+.gar-costs { display: grid; gap: 12px; } .gar-h3 { margin: 0 0 6px; font-size: 1rem; }
+.gar-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.gar-tile { display: grid; gap: 2px; padding: 8px; border-radius: 10px; background: var(--idle-bg); } .gar-tile strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.gar-form { display: grid; gap: 8px; } .gar-form .field { margin: 0; }
+.gar-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.gar-grid { stroke: var(--border); stroke-width: 1; } .gar-axis { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.gar-fuel, .gar-fuel-bg { fill: var(--primary); background: var(--primary); } .gar-other, .gar-other-bg { fill: #d97706; background: #d97706; }
+.gar-bar:hover rect:not([fill]) { opacity: .85; }
+.gar-line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; } .gar-dot { fill: var(--primary); stroke: var(--surface); stroke-width: 2; }
+.gar-legend { display: flex; gap: 14px; font-size: .85rem; margin-bottom: 4px; } .gar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gar-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.gar-table table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; } .gar-table td, .gar-table th { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--border); }
+.gar-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.gar-log-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--border); }
+.gar-log-main { display: grid; gap: 1px; min-width: 0; } .gar-log-amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gar-tripgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.gar-tripout { margin: 8px 0 4px; font-weight: 600; }
+.gar-bills { list-style: none; margin: 8px 0; padding: 0; display: grid; }
+.gar-bills li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }

@@ -1,0 +1,30 @@
+// The emojis the app's own buttons, tabs, headings and messages start with, and the line icon (lib/icons.js, from
+// Lucide) each is drawn as instead (lib/emoji-icons.js). Content (what you write, your own bill icons…) is
+// left alone. The build (`npm run ui-icons`) bundles every icon named here.
+export const EMOJI_ICONS = {
+  "✓": 'check', "✔": 'check', "☑": 'square-check', "✅": 'circle-check', "✗": 'x', "✕": 'x', "＋": 'plus', "➕": 'plus',
+  "🔒": 'lock', "🔐": 'lock-keyhole', "🔏": 'lock-keyhole', "🔓": 'lock-open', "💾": 'save', "✂️": 'scissors', "✂": 'scissors', "📍": 'map-pin',
+  "📌": 'pin', "☁️": 'cloud', "☁": 'cloud', "✨": 'sparkles', "📷": 'camera', "📸": 'camera', "⚡": 'zap', "📋": 'clipboard-list',
+  "🔎": 'search', "🔍": 'search', "👥": 'users', "👤": 'user', "🧑‍🤝‍🧑": 'users', "🖼": 'image', "🖼️": 'image', "🧾": 'receipt',
+  "⭐": 'star', "★": 'star', "☆": 'star', "📅": 'calendar', "🗓": 'calendar-days', "→": 'arrow-right', "↗": 'arrow-up-right', "↺": 'rotate-ccw',
+  "↶": 'undo-2', "↩": 'undo-2', "↻": 'rotate-cw', "🔄": 'refresh-cw', "🔁": 'repeat', "📤": 'upload', "📥": 'download', "⬇️": 'download',
+  "⬇": 'download', "⬆": 'upload', "⬆️": 'upload', "📱": 'smartphone', "📲": 'smartphone', "⚠️": 'triangle-alert', "⚠": 'triangle-alert', "🏆": 'trophy',
+  "🔔": 'bell', "🖌": 'paintbrush', "🎯": 'target', "🎙️": 'mic', "🎙": 'mic', "🛒": 'shopping-cart', "✏️": 'pencil', "✎": 'pencil',
+  "✍️": 'pen-line', "✋": 'hand', "🛡️": 'shield', "🚗": 'car', "⏳": 'hourglass', "🎲": 'dices', "🗣": 'message-circle', "🩹": 'bandage',
+  "🗑": 'trash-2', "🧽": 'eraser', "🎨": 'palette', "⇋": 'arrow-left-right', "🔀": 'shuffle', "🧊": 'snowflake', "📄": 'file-text', "📇": 'contact',
+  "⚙": 'settings', "📦": 'package', "⛽": 'fuel', "🔊": 'volume-2', "🏈": 'trophy', "🏀": 'trophy', "💽": 'hard-drive', "🗄️": 'archive',
+  "🤝": 'handshake', "📂": 'folder-open', "📁": 'folder', "🪄": 'wand-sparkles', "🧍": 'person-standing', "🎭": 'drama', "🎬": 'clapperboard', "🎞": 'film',
+  "🎞️": 'film', "📊": 'chart-column', "📈": 'trending-up', "💲": 'dollar-sign', "💰": 'wallet', "📚": 'book-open', "📖": 'book-open', "🔑": 'key-round',
+  "📏": 'ruler', "📐": 'ruler', "🧪": 'flask-conical', "🧱": 'brick-wall', "♾️": 'infinity', "👕": 'shirt', "🧥": 'shirt', "🧩": 'puzzle',
+  "⏲️": 'timer', "⏱": 'timer', "⏹": 'square', "⏸": 'pause', "⏪": 'rewind', "🧭": 'compass', "🚪": 'door-open', "📺": 'tv',
+  "💪": 'dumbbell', "👆": 'pointer', "💧": 'droplet', "🌫": 'cloud-fog', "⚖️": 'scale', "💡": 'lightbulb', "🗺": 'map', "🗺️": 'map',
+  "❤️": 'heart', "🔥": 'flame', "💨": 'wind', "📴": 'phone-off', "🎚": 'sliders-horizontal', "🔦": 'flashlight', "⛔": 'ban', "🚫": 'ban',
+  "📞": 'phone', "🎵": 'music', "🏷": 'tag', "🍽️": 'utensils', "👩‍🍳": 'chef-hat', "🧳": 'luggage', "🎟️": 'ticket', "📝": 'notebook-pen',
+  "🔗": 'link', "♻️": 'recycle', "👍": 'thumbs-up', "🌐": 'globe', "🖨": 'printer', "⛅": 'cloud-sun', "🕘": 'clock', "🌙": 'moon',
+  "🌅": 'sunrise', "🌊": 'waves', "🌲": 'trees', "🪴": 'sprout', "🧬": 'dna', "👄": 'smile', "🙂": 'smile', "🧸": 'smile',
+  "🔉": 'volume-1', "📧": 'mail', "✉️": 'mail', "📨": 'mail', "🗂️": 'folder', "🗒": 'notebook', "📓": 'notebook', "🧮": 'calculator',
+  "🕐": 'clock', "🏋️": 'dumbbell', "🍲": 'cooking-pot', "🥗": 'salad', "🎮": 'gamepad-2', "🧺": 'shirt', "🌱": 'sprout', "🛍️": 'shopping-bag',
+  "🎉": 'party-popper', "🏠": 'house', "🏡": 'house', "🔙": 'arrow-left', "📆": 'calendar', "🔋": 'battery', "📡": 'radio', "🎧": 'headphones',
+  "📹": 'video', "🎥": 'video', "📼": 'video', "🏁": 'flag', "🚩": 'flag', "⏰": 'alarm-clock', "🔌": 'plug', "🧹": 'brush',
+  "🪪": 'id-card', "💳": 'credit-card', "💵": 'banknote', "🧰": 'wrench', "🔧": 'wrench', "🔨": 'hammer', "🛠️": 'wrench',
+};

@@ -1,0 +1,24 @@
+/* Meal Planner (apps/meals/meals.js). */
+.ml { display: grid; gap: 12px; }
+.ml-weeknav { display: flex; align-items: center; gap: 10px; }
+.ml-weeknav strong { font-size: 1.05rem; }
+.ml-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.ml-people { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; } .ml-people input { width: 4.2em; }
+.ml-msg { margin: 8px 0 0; color: #2f9e44; font-weight: 600; }
+.ml-day { display: grid; gap: 6px; } .ml-day.today { box-shadow: inset 4px 0 0 #15803d; } .ml-day.past { opacity: .72; }
+.ml-dayname { margin: 0; font-size: 1rem; }
+.ml-meal { display: grid; gap: 2px; padding: 4px 0; border-top: 1px solid var(--border); }
+.ml-mealhead { display: flex; align-items: center; justify-content: space-between; }
+.ml-meallabel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ml-slots, .ml-glist, .ml-left { list-style: none; margin: 0; padding: 0; display: grid; }
+.ml-slot { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 4px 8px; padding: 4px 0; }
+.ml-slot .small { grid-column: 1; grid-row: 2; }
+.ml-slot.cooked .ml-name { text-decoration: line-through; opacity: .7; }
+.ml-name { font-weight: 600; color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+a.ml-name:hover { text-decoration: underline; }
+.ml-done { color: #2f9e44; font-weight: 600; }
+.ml-add { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: color-mix(in srgb, #15803d 6%, var(--surface)); }
+.ml-servl { display: flex; align-items: center; gap: 6px; } .ml-serv { width: 4.5em; }
+.ml-glist li { display: grid; gap: 1px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+.ml-grocery .btn { margin-top: 10px; }
+.ml-left li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 2px; border-bottom: 1px solid var(--border); }

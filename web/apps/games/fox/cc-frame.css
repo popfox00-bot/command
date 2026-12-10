@@ -1,0 +1,16 @@
+/* Command additions to Fox Games (the game files themselves are unchanged): a way back Home. */
+.cc-home {
+  display: block; max-width: 460px; margin: 0 auto; padding: 10px 20px 0;
+  color: var(--accent); font-weight: 700; font-size: 15px; text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+.cc-home + #app .page { padding-top: 12px; }
+
+
+/* Every text box and picker at 16px (none here is meant to be bigger): iPhone Safari zooms into smaller
+   ones when tapped, and the page stays zoomed in. */
+input, select, textarea { font-size: 16px !important; }
+
+/* A game opened as an app of its own (index.html#play=<id>): no Fox Games tabs. */
+.cc-solo .tab-bar { display: none; }
+.cc-framed .cc-home { display: none; }

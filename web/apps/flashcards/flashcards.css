@@ -1,0 +1,37 @@
+/* Flash Cards (apps/flashcards/flashcards.js). */
+.fc2 { display: grid; gap: 12px; }
+.fc2-decks, .fc2-cards, .fc2-found { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+.fc2-deck { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.fc2-deck .small { grid-column: 1; }
+.fc2-due, .fc2-done { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.fc2-due { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #0284c7 14%, var(--surface)); color: #0369a1; font-weight: 700; font-size: .85rem; }
+.fc2-done { color: #15803d; }
+.fc2-new { margin-top: 10px; } .fc2-new input { flex: 1 1 200px; min-width: 0; }
+.fc2-name { font: inherit; font-size: 1.25rem; font-weight: 800; border: 0; background: none; color: var(--text); width: 100%; padding: 4px 0; }
+.fc2-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.fc2-tile { display: grid; justify-items: center; padding: 10px; border-radius: 12px; background: color-mix(in srgb, #0284c7 7%, var(--surface)); }
+.fc2-tile strong { font-size: 1.3rem; }
+.fc2-msg { margin: 6px 0 0; color: #15803d; font-weight: 600; }
+.fc2 textarea { width: 100%; box-sizing: border-box; font: inherit; margin-bottom: 6px; }
+.fc2-cards li { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+.fc2-cardtext { display: grid; flex: 1; min-width: 0; } .fc2-cardtext span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc2-box { color: #0284c7; letter-spacing: 1px; white-space: nowrap; } .fc2-box.b0 { color: var(--muted); }
+.fc2-danger { color: #c92a2a; }
+.fc2-study { display: grid; gap: 14px; }
+.fc2-flip { position: relative; display: grid; min-height: min(52vh, 380px); padding: 0; border: 0; background: none; perspective: 1200px; cursor: pointer; font: inherit; color: var(--text); }
+.fc2-face { grid-area: 1 / 1; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 26px 22px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 40px -26px rgb(0 0 0 / .5), inset 0 5px 0 #0284c7; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .45s cubic-bezier(.3, .7, .2, 1); text-align: center; }
+.fc2-back { transform: rotateY(180deg); box-shadow: 0 18px 40px -26px rgb(0 0 0 / .5), inset 0 5px 0 #15803d; }
+.fc2-flip.flipped .fc2-front { transform: rotateY(-180deg); } .fc2-flip.flipped .fc2-back { transform: rotateY(0); }
+.fc2-side { position: absolute; top: 14px; left: 18px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--muted); }
+.fc2-face-text { margin: 0; font-size: clamp(1.25rem, 5.5vw, 1.7rem); font-weight: 700; line-height: 1.35; white-space: pre-wrap; }
+.fc2-img { max-width: 100%; max-height: 180px; border-radius: 12px; object-fit: contain; }
+.fc2-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .fc2-answer > :only-child { grid-column: 1 / -1; }
+.fc2-again { color: #c92a2a; }
+.fc2-q { display: grid; justify-items: center; gap: 10px; padding: 24px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.fc2-choices { display: grid; gap: 8px; }
+.fc2-choice { padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.fc2-choice.right { border-color: #2f9e44; background: color-mix(in srgb, #2f9e44 14%, var(--surface)); font-weight: 700; }
+.fc2-choice.wrong { border-color: #e03131; background: color-mix(in srgb, #e03131 12%, var(--surface)); }
+.fc2-finish { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.fc2-found li { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; align-items: center; padding: 4px 0; } .fc2-found input[type="text"] { min-width: 0; }
+.fc2-paste { min-height: 120px; }

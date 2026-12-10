@@ -1,0 +1,16 @@
+/* Word Ladder (apps/wordladder/wordladder.js). */
+.wl { display: grid; gap: 12px; }
+.wl-top { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.wl-ends { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.wl-arrow { font-size: 1.4rem; color: var(--muted); }
+.wl-word { display: inline-flex; gap: 4px; }
+.wl-l { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 8px; border: 2px solid var(--border); background: var(--surface); font: 800 1.2rem/1 ui-monospace, monospace; }
+.wl-l.new { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+.wl-ladder { display: grid; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; justify-items: center; }
+.wl-ladder li.end .wl-l { border-color: #2f9e44; background: color-mix(in srgb, #2f9e44 18%, var(--surface)); }
+.wl-play { display: flex; gap: 8px; justify-content: center; }
+.wl-in { width: 7em; font: 800 1.3rem ui-monospace, monospace !important; text-transform: uppercase; text-align: center; letter-spacing: .3em; }
+.wl-win { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #2f9e44 16%, var(--surface)); color: #2b8a3e; font-weight: 700; text-align: center; }
+.wl-top .wl-l { width: 1.75em; height: 1.75em; font-size: 1rem; }
+.wl-top .wl-word { gap: 3px; }
+.wl-ends { flex-wrap: nowrap; gap: 6px; }

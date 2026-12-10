@@ -1,0 +1,57 @@
+/* clock: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.ck { display: grid; gap: 12px; }
+.ck-tabs { flex-wrap: wrap; }
+.ck-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ck-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.ck-big { padding: 18px 18px 16px; margin-bottom: 10px; background: linear-gradient(135deg, color-mix(in srgb, #2563eb 16%, var(--surface)), var(--surface)); }
+.ck-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-big .ck-name { font-size: 1.1rem; }
+.ck-time { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.ck-hm { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+.ck-big .ck-hm { font-size: 3.4rem; line-height: 1.05; }
+.ck-ap { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.ck-big .ck-ap { font-size: 1.1rem; }
+.ck-sec { font-size: 1.2rem; color: var(--muted); }
+.ck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck-edit { list-style: none; margin: 0; padding: 0; }
+.ck-edit-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.ck-edit-name { text-align: left; background: none; border: 0; color: var(--text); padding: 8px 4px; min-height: 44px; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.ck-search { width: 100%; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 8px; }
+.ck-results { list-style: none; margin: 0; padding: 0; max-height: 55vh; overflow: auto; }
+.ck-result { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 10px 4px; min-height: 44px; color: var(--text); font: inherit; cursor: pointer; }
+.ck-timer, .ck-sw { display: grid; gap: 14px; justify-items: center; }
+.ck-nums { display: flex; gap: 10px; justify-content: center; }
+.ck-num-wrap { display: grid; justify-items: center; gap: 4px; }
+.ck-num { width: 4.2em; font-size: 2rem; text-align: center; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+.ck-presets { justify-content: center; flex-wrap: wrap; }
+.ck-go { width: 100%; }
+.ck-ring-wrap { position: relative; width: min(240px, 70vw); aspect-ratio: 1; }
+.ck-ring { width: 100%; height: 100%; }
+.ck-ring-track { fill: none; stroke: color-mix(in srgb, var(--text) 10%, transparent); stroke-width: 10; }
+.ck-ring-fill { fill: none; stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; }
+.ck-left { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-btns { display: flex; gap: 12px; justify-content: center; }
+.ck-btns .btn { min-width: 110px; }
+.ck-sw-time { font-size: 3.2rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ck-laps { list-style: none; margin: 0; padding: 0; width: 100%; }
+.ck-lap { display: flex; justify-content: space-between; padding: 10px 2px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.ck-best { color: #16a34a; }
+.ck-worst { color: #dc2626; }
+.ck-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.ck-seg { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 6px 4px; border: 0; border-left: 1px solid var(--border); background: none; color: var(--text); font: inherit; font-size: clamp(.78rem, 3.4vw, .95rem); font-weight: 600; white-space: nowrap; cursor: pointer; min-width: 0; }
+.ck-seg:first-child { border-left: 0; }
+.ck-seg.on { background: var(--text); color: var(--bg); }
+.ck-seg-tx { overflow: hidden; text-overflow: ellipsis; }
+.ck-card { position: relative; overflow: hidden; color: #fff; border: 0; min-height: 112px; align-content: end; background: #1e293b; }
+.ck-big { min-height: 190px; background: #1e293b; }
+.ck-scene { position: absolute; inset: 0; }
+.ck-scene svg { display: block; width: 100%; height: 100%; }
+.ck-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .08) 100%); }
+.ck-card > .ck-name, .ck-card > .ck-time, .ck-card > .ck-sub { position: relative; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 2px 10px rgba(0, 0, 0, .45); }
+.ck-card .ck-ap, .ck-card .ck-sec { color: rgba(255, 255, 255, .88); }
+.ck-card .ck-sub, .ck-card .ck-sub.muted { color: rgba(255, 255, 255, .9); font-weight: 500; }
+.ck-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.ck-num-wrap { min-width: 0; }
+.ck-num { width: 100%; box-sizing: border-box; font-size: clamp(1.4rem, 7vw, 2rem); padding: 8px 2px; }
+.ck-timer, .ck-sw { width: 100%; box-sizing: border-box; overflow: hidden; }
+.ck-btns { flex-wrap: wrap; }

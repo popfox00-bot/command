@@ -1,0 +1,81 @@
+/* lawschool: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.law { display: grid; gap: 12px; }
+.law-head h2 { margin: 0; }
+.law-head p { margin: 0; }
+.law-tally { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.law-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--idle-bg); font-size: .8rem; font-weight: 600; }
+.law-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.law-stage { padding: 6px; overflow: hidden; }
+.law-map { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.law-state { fill: var(--idle-bg); stroke: var(--surface); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s; }
+.law-state:hover { fill: color-mix(in srgb, var(--primary) 30%, var(--idle-bg)); }
+.law-state.on { fill: color-mix(in srgb, var(--primary) 12%, var(--surface)); stroke: var(--primary); }
+.law-pin { cursor: pointer; }
+.law-pin.on circle:last-of-type { stroke: var(--text); }
+.law-pin-label { fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.law-status { display: grid; gap: 8px; }
+.law-status-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.law-status-btns .btn { justify-content: flex-start; gap: 8px; }
+.law-status-btns .btn.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.law-detail { display: grid; gap: 8px; }
+.law-detail h2 { margin: 0; }
+.law-detail > p { margin: 0; }
+.law-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
+.law-badge { white-space: nowrap; }
+.law-sub { margin: 4px 0 0; font-size: .92rem; }
+.law-stats { display: grid; gap: 8px; }
+.law-stats .field { margin: 0; }
+.law-range { display: grid; gap: 4px; }
+.law-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.law-three input, .law-stats input { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.law-add { display: grid; gap: 8px; }
+.law-add h2 { margin: 0; }
+.law-deadlines { display: grid; gap: 6px; }
+.law-dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.law-dl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--border); }
+.law-dl.past { color: var(--muted); text-decoration: line-through; } /* (past: muted text, struck through, never faded) */
+.law-dl-add { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.law-dl-add select, .law-dl-add input { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; margin: 0; }
+.law-dl-add input[type=date] { -webkit-appearance: none; appearance: none; min-height: 44px; display: block; }
+.law-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.law-facts > div { display: grid; gap: 2px; padding: 8px; border-radius: 10px; background: var(--idle-bg); min-width: 0; } .law-facts strong { font-size: .92rem; overflow-wrap: anywhere; }
+.law-detail .law-status-btns { margin: 2px 0 4px; }
+.law-match { margin: 0; } .law-match select { width: 100%; min-width: 0; }
+.law-detail { min-width: 0; overflow-wrap: anywhere; }
+
+/* Tabs, dashboard, decision fields, comparison. */
+.law-tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; margin-bottom: 12px; background: var(--bg); box-shadow: 0 calc(-1 * env(safe-area-inset-top, 0px)) 0 var(--bg), 0 6px 6px -6px rgb(0 0 0 / .15); }
+/* (Stuck at the top, it sits below the phone's status bar (the clock, the battery), the strip behind that filled.) */
+.law-tabs .seg { flex: 1; text-align: center; text-decoration: none; color: inherit; }
+.law-body { display: grid; gap: 12px; }
+.law-dot { display: inline-grid; place-items: center; width: 16px; height: 16px; color: #fff; font-size: 10px; line-height: 1; font-weight: 700; }
+.law-dash { display: grid; gap: 8px; }
+.law-dash-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.law-big { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.law-big strong { font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.law-next { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.law-next li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--border); }
+.law-next-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.law-next-what { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.law-keys { display: grid; gap: 8px; }
+.law-keys .law-dl input[type=date] { min-width: 0; max-width: 150px; }
+.law-views { display: flex; } .law-views .seg { flex: 1; }
+.law-status-btns { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.law-decision { display: grid; gap: 6px; }
+.law-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.law-two .field, .law-decision > .field { margin: 0; min-width: 0; }
+.law-two input { width: 100%; min-width: 0; box-sizing: border-box; }
+.law-decision textarea, .law-cmp textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; }
+.law-compare { display: grid; gap: 10px; } .law-compare h2 { margin: 0; }
+.law-cmp-list { display: grid; gap: 12px; }
+.law-cmp { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.law-cmp h3 { margin: 0; font-size: 1rem; }
+.law-cmp-edit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .law-cmp-edit .field { margin: 0; } .law-cmp-edit input { width: 100%; box-sizing: border-box; }
+/* Unavailable buttons in Law School: full-strength muted text with a dashed border and a ⊘ mark, never faded (the
+   app-wide style fades them with opacity). */
+.law-body button:disabled, .law-body .btn:disabled { opacity: 1; color: var(--muted); border-style: dashed; border-color: var(--border); background: transparent; cursor: not-allowed; box-shadow: none; }
+.law-body .btn.primary:disabled { color: var(--muted); border: 1.5px dashed var(--muted); }
+.law-body .btn:disabled::before { content: '⊘ '; }
+/* No text on the tint (--idle-bg) in Law School: the theme works text and muted colours out against the background
+   and cards, not the tint, which on some custom colours falls short. Panels with text use the card colour and a border. */
+.law-body .law-facts > div, .law-body .law-chip { background: var(--surface); border: 1px solid var(--border); }

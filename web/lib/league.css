@@ -1,0 +1,8 @@
+/* League badges (lib/league.js): a small shield with the league's short name, in a card's top right corner. */
+.league-badge { display: inline-grid; place-items: center; min-width: 34px; height: 20px; padding: 0 6px; border-radius: 4px 4px 9px 9px; font: 800 .62rem/1 system-ui, sans-serif; letter-spacing: .04em; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .55), 0 1px 3px rgb(0 0 0 / .25); flex: none; }
+.league-badge.small { min-width: 28px; height: 16px; font-size: .54rem; padding: 0 4px; }
+.has-league { position: relative; }
+.has-league > .league-badge.corner { position: absolute; top: 6px; right: 6px; }
+.upd-game-line.has-league, .dphone-game.has-league { padding-right: 34px; }
+.upd-team.has-league .card-head { padding-right: 44px; }
+.upd-game.has-league { padding-top: 22px; }

@@ -1,0 +1,26 @@
+/* Fun Facts (apps/funfacts/funfacts.js). */
+.ff { display: grid; gap: 12px; }
+.ff-top { display: grid; gap: 8px; }
+.ff-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ff-catbtn.on, .ff-shuf.on { border-color: var(--primary); color: var(--primary); }
+.ff-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.ff-chip { --cat: var(--primary); display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+.ff-chip svg { color: var(--cat); }
+.ff-chip.on { background: color-mix(in srgb, var(--cat) 14%, var(--surface)); border-color: var(--cat); font-weight: 600; }
+.ff-stage { position: relative; display: grid; min-height: min(56vh, 430px); touch-action: pan-y; }
+.ff-card { --cat: var(--primary); --dx: 0px; --rot: 0deg; grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 22px 22px 14px; border-radius: 26px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 40px -24px rgb(0 0 0 / .45), inset 0 5px 0 var(--cat); transform: translateX(var(--dx)) rotate(var(--rot)); transition: transform .25s cubic-bezier(.2, .8, .3, 1); user-select: none; -webkit-user-select: none; cursor: grab; }
+.ff-card.drag { transition: none; cursor: grabbing; }
+.ff-card.fly { transition: transform .2s ease-in; }
+.ff-card.back { transform: scale(.95) translateY(10px); opacity: .55; pointer-events: none; }
+.ff-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ff-cat { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--cat) 12%, transparent); color: var(--cat); font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+.ff-flag { font-size: 1.8rem; line-height: 1; }
+.ff-text { margin: 0; align-self: center; font-size: clamp(1.25rem, 5.4vw, 1.6rem); line-height: 1.4; font-weight: 600; letter-spacing: -.01em; text-wrap: pretty; }
+.ff-card-foot { display: flex; align-items: center; gap: 6px; }
+.ff-count { margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ff-heart.on { color: #e11d48; } .ff-heart.on svg { fill: currentColor; }
+.ff-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ff-nav .btn { min-width: 56px; display: inline-grid; place-items: center; }
+.ff-empty { grid-area: 1 / 1; display: grid; place-content: center; gap: 10px; text-align: center; padding: 30px; border-radius: 26px; border: 1px dashed var(--border); color: var(--muted); }
+.ff-favlist ol { margin: 8px 0 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.ff-favitem { text-align: left; color: var(--text); }

@@ -1,0 +1,32 @@
+/* mcdesign: its styles, loaded when it opens (split from styles.css; the shared ones stay there). */
+.mcd { display: grid; gap: 12px; }
+.mcd-groups { border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 10px; }
+.mcd-groups legend { font-weight: 600; font-size: .9rem; padding: 0 4px; }
+.mcd-out { display: grid; gap: 12px; }
+.mcd-out h3 { margin: 6px 0 0; font-size: 1.02rem; }
+.mcd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mcd-stats > div { display: grid; justify-items: center; padding: 8px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.mcd-stats strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.mcd-stats span { font-size: .72rem; color: var(--muted); }
+.mcd-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.mcd-preview, .mcd-photo { width: 100%; height: auto; border-radius: 10px; image-rendering: pixelated; background: var(--idle-bg); }
+.mcd-mats { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.mcd-mats th, .mcd-mats td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.mcd-mats tfoot td { font-weight: 700; }
+.mcd-code { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 4px; border-radius: 6px; font-weight: 800; font-size: .8rem; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.mcd-code.small-code { min-width: 22px; height: 20px; font-size: .7rem; vertical-align: middle; }
+.mcd-mapwrap { display: grid; grid-template-columns: minmax(120px, 280px) 1fr; gap: 12px; align-items: start; }
+@media (max-width: 640px) {
+  .mcd-mapwrap { grid-template-columns: 1fr; }
+  .mcd-pics { grid-template-columns: 1fr; }
+  .mcd-stats { grid-template-columns: repeat(2, 1fr); }
+}
+.mcd-overview { width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; cursor: pointer; }
+.mcd-sec { display: grid; gap: 6px; min-width: 0; }
+.mcd-secmap-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; }
+.mcd-secmap { display: block; max-width: 100%; height: auto; }
+.mcd-rows { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: .9rem; }
+.mcd-rows li { padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); line-height: 1.9; }
+.mcd-run { white-space: nowrap; }
+.mcd-3d { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.mcd-3d h3 { margin: 0; }
